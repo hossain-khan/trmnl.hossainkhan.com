@@ -24,7 +24,7 @@
                 "email_address": "trmnl@hossain.dev"
             },
             "stats": {
-                "installs": 143,
+                "installs": 142,
                 "forks": 6
             }
         },
@@ -49,7 +49,7 @@
                 "email_address": "trmnl@hossain.dev"
             },
             "stats": {
-                "installs": 90,
+                "installs": 91,
                 "forks": 2
             }
         },
@@ -57,11 +57,11 @@
             "id": 261373,
             "user_id": 29,
             "name": "Calendar XL",
-            "description": "",
+            "description": "NOW, NEXT, LATER agenda in XL type",
             "published_at": "2026-03-21T10:14:33.762Z",
             "icon_url": "https://trmnl-public.s3.us-east-2.amazonaws.com/dktcld5l3l9w6coyt0og5vgpd7se",
             "icon_content_type": "image/png",
-            "screenshot_url": "https://trmnl-public.s3.us-east-2.amazonaws.com/r37wfnwuhar1ktlj3eh7w9uzw4fv",
+            "screenshot_url": "https://trmnl-public.s3.us-east-2.amazonaws.com/woykp77bcon82o08gjguh6iyie2r",
             "recipe_url": "https://trmnl.com/recipes/calendar-xl-261373",
             "author_bio": {
                 "keyname": "author_info",
@@ -70,7 +70,7 @@
                 "category": "calendar,productivity",
                 "github_url": "https://github.com/hossain-khan/trmnl-calendar-xl",
                 "email_address": "trmnl@hossain.dev",
-                "description": "Same calendar you know, now in XL - big enough to read from your desk, the couch, or across the room. See what's happening NOW, what's up NEXT, and a peek at what's LATER. No squinting required. <br><br> \u2139\ufe0f Requires a native Google Calendar plugin connected and added in playlist for fresh data."
+                "description": "Same calendar you know, now in XL - big enough to read from your desk, the couch, or across the room. See what's happening NOW, what's up NEXT, and a peek at what's LATER. No squinting required. <br><br> Requires a native Google Calendar plugin connected and added to your playlist for fresh data. Works best with a 15-minute refresh interval."
             },
             "stats": {
                 "installs": 56,
@@ -98,7 +98,7 @@
                 "email_address": "trmnl@hossain.dev"
             },
             "stats": {
-                "installs": 47,
+                "installs": 49,
                 "forks": 4
             }
         },
@@ -172,7 +172,7 @@
                 "email_address": "trmnl@hossain.dev"
             },
             "stats": {
-                "installs": 19,
+                "installs": 17,
                 "forks": 4
             }
         },
