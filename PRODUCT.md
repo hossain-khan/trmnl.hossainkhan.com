@@ -31,11 +31,13 @@ One person's own hand-built plugin collection for a niche e-ink platform, carryi
 ## Capabilities and Constraints
 
 - Gallery of **9 published plugins** today (source of truth: `data/recipes.json`, count grows with the sync).
-- Category filtering with a live-region announcement, aggregate hero stats (total installs and forks), and an empty state that resets the filter.
+- Three **hand-written shelves** — "At a glance", "On the wall", "For fun" — defined in `data/recipe-notes.json`, with one line of author voice each. Grouping is curated judgment, not the API's category strings; a recipe outside every shelf falls into a trailing "More recipes" shelf so nothing is dropped.
+- Each card carries a **plate caption** of two transcribed facts (refresh cadence · setup burden), because an e-ink owner weighs those before reading prose. The API supplies no structured data for them, so they are curated, never derived.
+- Aggregate hero stats (plugin count, total installs, total forks) and per-card install/fork counts, sorted by installs within each shelf.
 - Light and dark themes, system-prefers plus a toggle whose choice persists.
-- Offline shell via service worker.
+- Offline shell via service worker (image caching only).
 - Plain HTML, CSS, and vanilla JavaScript only — no frameworks, no package manager, no build pipeline. This is a durable constraint, not a current preference.
-- Inventory figures in `PRD.md` (8 plugins, older install counts) are stale; `data/recipes.json` wins.
+- `data/recipes.json` is canonical for counts and screenshots; the snapshot table in `PRD.md` is dated and the page recomputes from the JSON.
 - **Decided and closed:** the site stays limited to the author's own plugins. It is not growing into a general TRMNL recipe gallery or a guides section.
 
 ## Brand Commitments
