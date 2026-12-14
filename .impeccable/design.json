@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T21:12:01Z",
+  "generatedAt": "2026-12-14T21:23:25Z",
   "title": "Design System: TRMNL Plugins by Hossain Khan",
   "extensions": {
     "colorMeta": {
@@ -120,11 +120,15 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Uppercase shelf labels and eyebrows, 0.05-0.06em tracking."
+        "purpose": "Uppercase eyebrow and stat labels, 0.05em tracking."
       },
       "caption": {
         "displayName": "Caption",
         "purpose": "Card metadata, dates, chips, and card actions."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Shelf labels only: 18-20px, 600 weight, 0.08em tracking, uppercase. The one sans role allowed above 16px."
       }
     },
     "shadows": [
@@ -230,9 +234,9 @@
       "name": "Shelf Header",
       "kind": "nav",
       "refersTo": "shelf-label",
-      "description": "The page's only structural division: a hairline above an uppercase label and its one-line note.",
+      "description": "The page's only structural division, sized to outrank a card name: 18-20px uppercase label with 0.08em tracking, hairline 16px above, 12px below, 48px of separation above the rule.",
       "html": "<div class=\"ds-shelf-head\"><h2 class=\"ds-shelf-label\">At a glance</h2><p class=\"ds-shelf-note\">Times, routes and bins \u2014 the things you check without thinking.</p></div>",
-      "css": ".ds-shelf-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:0.25rem 0.75rem; padding:0.5rem 0; margin-bottom:0.75rem; border-top:1px solid var(--border-subtle, oklch(88% 0.005 70)); } .ds-shelf-label { margin:0; font-family:var(--font-body, 'Instrument Sans', system-ui, sans-serif); font-size:var(--text-sm, 0.875rem); font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-primary, oklch(18% 0.01 70)); } .ds-shelf-note { margin:0; font-size:var(--text-sm, 0.875rem); line-height:1.5; color:var(--text-secondary, oklch(38% 0.01 70)); }"
+      "css": ".ds-shelf-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:0.25rem 0.75rem; padding:1rem 0 0.25rem; margin-bottom:0.75rem; border-top:1px solid var(--border-subtle, oklch(88% 0.005 70)); } .ds-shelf-label { margin:0; font-family:var(--font-body, 'Instrument Sans', system-ui, sans-serif); font-size:var(--text-lg, 1.25rem); font-weight:600; letter-spacing:0.08em; line-height:1.2; text-transform:uppercase; color:var(--text-primary, oklch(18% 0.01 70)); } .ds-shelf-note { margin:0; font-family:var(--font-body, 'Instrument Sans', system-ui, sans-serif); font-size:var(--text-sm, 0.875rem); line-height:1.5; color:var(--text-secondary, oklch(38% 0.01 70)); }"
     },
     {
       "name": "Plugin Card",
