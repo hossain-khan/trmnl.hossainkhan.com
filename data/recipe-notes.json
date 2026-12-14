@@ -4,21 +4,21 @@
     {
       "id": "at-a-glance",
       "label": "At a glance",
-      "note": "Times, routes and bins \u2014 the things you check without thinking.",
+      "note": "Times, routes and prayer hours \u2014 the things you check without thinking.",
       "ids": [
         "261373",
         "246906",
-        "226758",
-        "178528"
+        "226758"
       ]
     },
     {
       "id": "on-the-wall",
       "label": "On the wall",
-      "note": "Photo plates for a display that sits in a room, not a window.",
+      "note": "Photos and notices \u2014 the things you look at rather than check.",
       "ids": [
         "227153",
-        "230712"
+        "230712",
+        "178528"
       ]
     },
     {
