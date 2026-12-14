@@ -13,7 +13,6 @@ colors:
   rule-subtle: "oklch(88% 0.005 70)"
   rule-emphasis: "oklch(78% 0.008 70)"
   plate-gray: "oklch(92% 0.005 70)"
-  tag-gray: "oklch(93% 0.01 70)"
   trmnl-coral: "#F8654B"
 typography:
   display:
@@ -69,37 +68,35 @@ components:
     rounded: "{rounded.lg}"
   card-hover:
     backgroundColor: "oklch(98% 0.005 70)"
-  filter-pill:
-    backgroundColor: "transparent"
+  shelf-label:
+    textColor: "{colors.ink-primary}"
+    typography: "{typography.label}"
+    padding: "0.5rem 0"
+  plate-caption:
+    textColor: "{colors.ink-secondary}"
+    typography: "{typography.caption}"
+    padding: "0.5rem 1rem"
+  install-pill:
+    backgroundColor: "{colors.press-ink}"
+    textColor: "{colors.rag-paper}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.pill}"
+    height: "44px"
+    padding: "0 0.75rem"
+  install-pill-hover:
+    backgroundColor: "{colors.press-ink-deep}"
+    textColor: "{colors.rag-paper}"
+  quiet-action:
+    textColor: "{colors.ink-secondary}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.pill}"
+    height: "44px"
+    padding: "0 0.75rem"
+  fallback-plate:
+    backgroundColor: "{colors.plate-gray}"
     textColor: "{colors.ink-secondary}"
     typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    height: "44px"
-    padding: "0.25rem 0.75rem"
-  filter-pill-active:
-    backgroundColor: "{colors.ink-primary}"
-    textColor: "{colors.rag-paper}"
-  tag:
-    backgroundColor: "{colors.tag-gray}"
-    textColor: "oklch(40% 0.01 70)"
-    typography: "{typography.caption}"
-    rounded: "{rounded.pill}"
-    height: "32px"
-    padding: "0.25rem 0.5rem"
-  tag-active:
-    backgroundColor: "{colors.press-ink-wash}"
-    textColor: "{colors.press-ink}"
-  card-link-primary:
-    textColor: "{colors.press-ink}"
-    typography: "{typography.caption}"
     rounded: "{rounded.sm}"
-    height: "44px"
-    padding: "0.5rem 0.75rem"
-  card-link-secondary:
-    textColor: "{colors.ink-tertiary}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.sm}"
-    height: "44px"
   theme-toggle:
     backgroundColor: "{colors.paper-white}"
     textColor: "{colors.ink-secondary}"
@@ -143,12 +140,11 @@ A near-monochrome palette warmed toward paper, with one cool ink accent as the o
 - **Rag Paper** (oklch(97.5% 0.005 70)): light-mode page ground, with a faint warm cast. Also the text colour that sits on an active filter pill.
 - **Paper White** (oklch(100% 0 0) light / oklch(20% 0.012 250) dark): card and toggle surfaces.
 - **Ink Primary** (oklch(18% 0.01 70) light / oklch(92% 0.005 70) dark): headings, plugin names, stat numbers. Also the filled background of an active filter pill in light mode.
-- **Ink Secondary** (oklch(38% 0.01 70) light / oklch(72% 0.005 70) dark): subtitles, descriptions, idle filter-pill text.
+- **Ink Secondary** (oklch(38% 0.01 70) light / oklch(72% 0.005 70) dark): subtitles, descriptions, plate captions, and the quiet card actions.
 - **Ink Tertiary** (oklch(55% 0.008 70) light / oklch(55% 0.005 70) dark): eyebrows, metadata, dates, the secondary card action.
 - **Rule Subtle** (oklch(88% 0.005 70) light / oklch(26% 0.01 250) dark): every default 1px hairline — card outline, dividers, footer top.
 - **Rule Emphasis** (oklch(78% 0.008 70) light / oklch(35% 0.01 250) dark): the same hairline under interaction, when a card or pill is hovered.
-- **Plate Gray** (oklch(92% 0.005 70) light / oklch(16% 0.008 250) dark): the mat a screenshot sits on before and while it loads.
-- **Tag Gray** (oklch(93% 0.01 70) light / oklch(25% 0.012 250) dark): resting chip background in the card body.
+- **Plate Gray** (oklch(92% 0.005 70) light / oklch(16% 0.008 250) dark): the mat a screenshot sits on before and while it loads, and the ground of a fallback plate.
 - **TRMNL Coral** (#F8654B): platform attribution only — the TRMNL word in the hero title and the TRMNL footer link. It is a brand mark, never a UI accent.
 
 Dark mode retints the neutrals toward a cool hue angle (250) while keeping the text warm (hue 70), which is what stops it reading as grey-on-grey.
@@ -165,7 +161,7 @@ Dark mode retints the neutrals toward a cool hue angle (250) while keeping the t
 **Body Font:** Instrument Sans, system-ui, -apple-system, sans-serif — weight 400 through 700, carrying every other piece of text.
 **Label Font:** Instrument Sans with 0.05em tracking and uppercase transform for eyebrows; 0.04em tracking for card actions.
 
-The serif is deliberately rationed. It marks the one threshold (the hero) and the one kind of evidence the page is proudest of (the install and fork counts). Everything a visitor must read quickly — names, descriptions, chips, labels — is sans, so scanning never fights ornament.
+The serif is deliberately rationed. It marks the one threshold (the hero) and the one kind of evidence the page is proudest of (the install and fork counts). Everything a visitor must read quickly — names, descriptions, plate captions, labels — is sans, so scanning never fights ornament.
 
 The scale is a perfect fourth (1.333) built from `clamp()` pairs, so every step breathes between mobile and desktop without breakpoint jumps.
 
@@ -176,7 +172,7 @@ The scale is a perfect fourth (1.333) built from `clamp()` pairs, so every step 
 - **Title** (Instrument Sans 600, clamp(0.938rem → 1rem), line-height 1.3): plugin names inside cards.
 - **Body** (Instrument Sans 400, clamp(0.938rem → 1rem), line-height 1.6): base copy; hero subtitle steps up one size to the large clamp and holds a 52ch measure.
 - **Label** (Instrument Sans 500, clamp(0.8rem → 0.875rem), 0.05em tracking, uppercase): eyebrow, filter pills, stat labels.
-- **Caption** (Instrument Sans 500, clamp(0.7rem → 0.75rem)): card metadata, dates, chips, and card actions at 0.04em tracking.
+- **Caption** (Instrument Sans 500, clamp(0.7rem → 0.75rem)): card metadata, dates, plate captions, and card actions at 0.04em tracking.
 
 The hero subtitle stays under 52ch; card descriptions clamp at three lines. No other element sets its own measure.
 
@@ -186,11 +182,11 @@ The hero subtitle stays under 52ch; card descriptions clamp at three lines. No o
 
 ## Layout
 
-A single centred column capped at **1120px** (`--max-width`), with content padding that drops from 24px to 16px below 640px. There is no sidebar, no navigation beyond the filter bar, and no second page.
+A single centred column capped at **1120px** (`--max-width`), with content padding that drops from 24px to 16px below 640px. There is no sidebar, no navigation, and no second page: three hand-written shelves in one scroll.
 
 The plugin grid is `repeat(auto-fill, minmax(320px, 1fr))` with a 24px gap, so the site reflows to 1, 2, or 3 columns by available width rather than by fixed breakpoints; below 640px the minimum collapses to 100% for one column.
 
-Vertical rhythm follows one page order: hero (64px top, 48px bottom, tightening to 32px on mobile) → sticky filter bar (12px block padding, 1px bottom hairline, 8px backdrop blur over a translucent ground) → grid wrap (32px top, 96px bottom) → footer (32px, top hairline).
+Vertical rhythm follows one page order: hero (32px top, 16px bottom, tightening to 24/12 on mobile) → shelf header (8px block padding, 12px below, ruled above) → grid → footer (32px, top hairline). The hero is deliberately shallow so the first Install lands inside the initial viewport: measured 624px on a 1440×900 screen and 663px at 390×844.
 
 Spacing uses a 4pt ladder from 4px to 96px. Section seams are always 24px multiples; nothing sets a padding value outside the ladder.
 
@@ -206,7 +202,7 @@ Depth is layered, with a light lift. Surfaces are separated primarily by 1px hai
 - `--shadow-card` — `0 1px 3px oklch(0% 0 0 / 0.04), 0 1px 2px oklch(0% 0 0 / 0.06)` in light; `0.2` / `0.15` alpha in dark. The resting state of every plugin card.
 - `--shadow-card-hover` — `0 4px 12px oklch(0% 0 0 / 0.08), 0 2px 4px oklch(0% 0 0 / 0.04)` in light; `0.3` / `0.15` in dark. Hover only, paired with a 3px rise.
 
-The sticky filter bar is the one translucent surface: the page ground at 85% with an 8px backdrop blur, so cards scroll beneath it without the bar becoming an opaque slab.
+There are no translucent or sticky surfaces. A shelf is announced by a 1px rule above it and nothing else, so scrolling never puts chrome between the visitor and a plate.
 
 ### Named Rules
 
@@ -214,7 +210,7 @@ The sticky filter bar is the one translucent surface: the page ground at 85% wit
 
 ## Shapes
 
-Three radii, each with a job, and nothing in between: **4px** for small affordances (card icon, action links, focus-ring rounding), **12px** for container plates (cards), and **100px** for anything a thumb targets as a chip (filter pills, tags). The theme toggle is a true circle at 50%. A 12px radius was chosen over 8px because cards sit only 2px above the ground; the softer corner reads as paper stock, while 8px or 16px would read as app UI.
+Three radii, each with a job, and nothing in between: **4px** for small affordances (card icon, fallback plate, focus-ring rounding), **12px** for container plates (cards), and **100px** for anything that behaves as a control (the Install pill, quiet action links). The theme toggle is a true circle at 50%. A 12px radius was chosen over 8px because cards sit only 2px above the ground; the softer corner reads as paper stock, while 8px or 16px would read as app UI.
 
 Borders are always 1px, never 2px, and always a rule token. Where a shape needs to feel more present, the border colour moves from Rule Subtle to Rule Emphasis rather than getting thicker.
 
@@ -222,21 +218,25 @@ Screenshots are clipped to a fixed **16:9** plate (`aspect-ratio: 16/9`) with `o
 
 ### Named Rules
 
-**The Pill-or-Plate Rule.** Interactive chips are pills (100px). Containers are plates (12px). Small inline affordances are 4px. There is no fourth radius; a 6px, 8px, or 10px corner means someone invented a tier.
+**The Pill-or-Plate Rule.** Controls are pills (100px). Containers are plates (12px). Small inline affordances are 4px. There is no fourth radius; a 6px, 8px, or 10px corner means someone invented a tier.
 
 ## Components
 
 **Theme Toggle.** A 44px circle fixed 16px from the top-right (12px on mobile), Paper White on Rule Subtle, Ink Secondary icon. Rendered as a single button whose sun/moon SVGs swap by theme; hover raises scale to 1.05 with Rule Emphasis border, click spins 180° over 350ms. Focus is a 2px Press Ink outline at 2px offset.
 
-**Hero.** Left-aligned, not centred: an uppercase 0.05em eyebrow in Ink Tertiary, the Display title with the word "TRMNL" set in coral, an Instrument Sans subtitle at one step above body in Ink Secondary, then a flex row of stats. Stats pair a serif numeral with an Instrument Sans label on the baseline, separated by 24px.
+**Hero.** Left-aligned, not centred: an uppercase 0.05em eyebrow in Ink Tertiary, the Display title with the word "TRMNL" set in coral, then one baseline row holding the subtitle in Ink Secondary on the left and the three stats on the right. Stats pair a serif numeral with an Instrument Sans label on the baseline, separated by 24px. The row wraps to two lines under 640px. Total hero height stays near 190px so the first Install is visible without scrolling.
 
-**Filter Pill.** 44px tall, 100px radius, transparent fill with a Rule Subtle 1px border and Ink Secondary text. Hover promotes the border to Rule Emphasis and the text to Ink Primary. The active state is a filled inversion — Ink Primary ground, Rag Paper text, matched border — exposed as `aria-pressed="true"`, not a class alone. On mobile the row becomes a single horizontally scrolling line with the scrollbar hidden, so the bar never wraps to two rows and steals viewport from the grid.
+**Shelf Header.** The only structural division on the page. A 1px Rule Subtle hairline above, then a baseline row: the shelf label (Instrument Sans 600, 0.06em tracking, uppercase, Ink Primary) followed inline by its one-line note in Ink Secondary. Shelves are hand-written, three to four of them, ordered by the author's judgment — never generated from category metadata.
 
-**Plugin Card.** The signature component. A 12px plate on Paper White with a Rule Subtle hairline, `--shadow-card`, `overflow: hidden`, and a column flex layout. It holds four bands: a 16:9 screenshot plate on Plate Gray with a bottom hairline; a body with 28px icon and 600-weight name; a three-line clamped description; a tag row; then a metadata row pinned to the bottom (`margin-top: auto`) with a top hairline and 14px stat icons. The action row sits last with 44px-tall links. Hover is gated by `@media (hover: hover)` and lifts 3px over 200ms while swelling the screenshot 3%; active returns to 0 in 80ms. Cards enter with a 500ms rise and are marked visible by the script; reduced-motion disables both entrance and hover movement.
+**Plugin Card.** The signature component. A 12px plate on Paper White with a Rule Subtle hairline, `--shadow-card`, `overflow: hidden`, and a column flex layout. Five bands, top to bottom: a 16:9 screenshot plate on Plate Gray with a bottom hairline; a plate caption carrying only the facts the recipe listing states (refresh · setup); a body with 28px icon, 600-weight name and a two-line clamped summary at 15px; a metadata row pinned to the bottom (`margin-top: auto`) above a hairline, with 14px stat icons; then the action row. Hover is gated by `@media (hover: hover)` and lifts 3px over 200ms while swelling the screenshot 3%; active returns to 0 in 80ms. Cards are visible by default — the entrance animation is additive, so a skipped observer (jump-scroll, capture, print) can never leave a card invisible.
 
-**Tag.** A 32px chip, Tag Gray on 100px radius, Caption type in a muted ink. Hover steps the background to Rule Subtle and the text to Ink Primary; the active state swaps to Press Ink Wash with Press Ink text. Tags are buttons, so they carry a real focus ring.
+**Plate Caption.** A 0.75rem line in Ink Secondary under the plate, separated by a hairline, holding two transcribed facts: refresh cadence and setup burden. It exists to make the card speak the medium — an e-ink owner scans this before the description. Values are curated in `data/recipe-notes.json`, never derived or guessed; a recipe without curated facts shows no caption rather than an invented one.
 
-**Card Action Link.** Uppercase Caption at 600 weight, 0.04em tracking, 44px minimum height, 4px radius. The primary variant is Press Ink and reveals a trailing arrow (→) by fading it in and sliding it 4px on hover; the secondary variant is Ink Tertiary and moves to Ink Primary on hover. Both wash to Press Ink Wash behind on hover.
+**Install Pill.** The page's single strongest affordance, and the reason a card exists. A 44px pill, 104px minimum width, filled with Press Ink and labelled in the ground colour (`--bg-primary`, which inverts correctly in both themes), uppercase Caption at 600 weight with 0.04em tracking. Hover deepens to Press Ink Deep. It sits first in the action row so it reads before GitHub and Docs.
+
+**Quiet Action.** GitHub and Docs: text-only pills, Ink Secondary at 600 weight, 44px tall, that darken to Ink Primary over a Press Ink Wash on hover. They must never compete with the Install pill — no fill, no arrow, no accent colour.
+
+**Fallback Plate.** Shown when a screenshot fails to load. A ruled inset frame (8px in from the plate edge, Rule Emphasis hairline, 4px radius) on the Plate Gray mat, holding the 40px plugin icon above the plugin name in 600-weight sans. It replaces a silent blank rectangle with something that reads as deliberate, and the image itself is hidden by a delegated error listener rather than an inline handler.
 
 **Footer.** A top hairline, 32px padding, and a space-between row in Ink Tertiary that stacks and centres below 640px. The TRMNL link keeps coral; all other footer links are Ink Secondary at weight 500 and hover to Press Ink.
 
@@ -246,7 +246,9 @@ Screenshots are clipped to a fixed **16:9** plate (`aspect-ratio: 16/9`) with `o
 
 ### Do:
 - **Do** declare colour as OKLCH tokens in both theme blocks and reference them as `var(--token)`. Hex is permitted only for `--trmnl-brand: #F8654B`.
-- **Do** keep every interactive target at a 44px minimum height, and 32px only for chips inside a card.
+- **Do** keep every interactive target at a 44px minimum height; the system has no smaller controls.
+- **Do** give every plate a designed failure state, so a dead screenshot URL can never render as a blank rectangle.
+- **Do** keep shelves and plate captions hand-written. Curated judgment is the point; a generated taxonomy is not a shelf.
 - **Do** draw focus as `outline: 2px solid var(--accent)` with `outline-offset: 2px` on every focusable element.
 - **Do** gate hover lift and scale behind `@media (hover: hover)`, and silence entrance, shimmer, spin, and scale under `prefers-reduced-motion: reduce`.
 - **Do** separate surfaces with a 1px rule token first, and reach for a shadow only when a card needs to detach from the ground.
@@ -259,4 +261,5 @@ Screenshots are clipped to a fixed **16:9** plate (`aspect-ratio: 16/9`) with `o
 - **Don't** invent a radius outside 4px, 12px, and 100px. A 6px, 8px, or 10px corner has left the system. (An 8px `--radius-md` exists in the token block but no component uses it; prefer the three tiers above.)
 - **Don't** exceed 8% shadow alpha in light mode or lift more than 3px on hover.
 - **Don't** introduce a build step, framework, or package manager to reach a design goal; this system ships as plain CSS with no pipeline.
+- **Don't** generate shelves, captions, or groupings from the API's category strings. Eight single-item filters were the old page's worst idea and the reason shelves exist.
 - **Don't** centre the hero or the card content. Left alignment and a bottom-pinned metadata row are what make the grid scan as a printed catalogue.

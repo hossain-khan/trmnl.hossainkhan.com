@@ -13,7 +13,6 @@ colors:
   rule-subtle: "oklch(88% 0.005 70)"
   rule-emphasis: "oklch(78% 0.008 70)"
   plate-gray: "oklch(92% 0.005 70)"
-  tag-gray: "oklch(93% 0.01 70)"
   trmnl-coral: "#F8654B"
 typography:
   display:
@@ -69,37 +68,35 @@ components:
     rounded: "{rounded.lg}"
   card-hover:
     backgroundColor: "oklch(98% 0.005 70)"
-  filter-pill:
-    backgroundColor: "transparent"
+  shelf-label:
+    textColor: "{colors.ink-primary}"
+    typography: "{typography.label}"
+    padding: "0.5rem 0"
+  plate-caption:
+    textColor: "{colors.ink-secondary}"
+    typography: "{typography.caption}"
+    padding: "0.5rem 1rem"
+  install-pill:
+    backgroundColor: "{colors.press-ink}"
+    textColor: "{colors.rag-paper}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.pill}"
+    height: "44px"
+    padding: "0 0.75rem"
+  install-pill-hover:
+    backgroundColor: "{colors.press-ink-deep}"
+    textColor: "{colors.rag-paper}"
+  quiet-action:
+    textColor: "{colors.ink-secondary}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.pill}"
+    height: "44px"
+    padding: "0 0.75rem"
+  fallback-plate:
+    backgroundColor: "{colors.plate-gray}"
     textColor: "{colors.ink-secondary}"
     typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    height: "44px"
-    padding: "0.25rem 0.75rem"
-  filter-pill-active:
-    backgroundColor: "{colors.ink-primary}"
-    textColor: "{colors.rag-paper}"
-  tag:
-    backgroundColor: "{colors.tag-gray}"
-    textColor: "oklch(40% 0.01 70)"
-    typography: "{typography.caption}"
-    rounded: "{rounded.pill}"
-    height: "32px"
-    padding: "0.25rem 0.5rem"
-  tag-active:
-    backgroundColor: "{colors.press-ink-wash}"
-    textColor: "{colors.press-ink}"
-  card-link-primary:
-    textColor: "{colors.press-ink}"
-    typography: "{typography.caption}"
     rounded: "{rounded.sm}"
-    height: "44px"
-    padding: "0.5rem 0.75rem"
-  card-link-secondary:
-    textColor: "{colors.ink-tertiary}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.sm}"
-    height: "44px"
   theme-toggle:
     backgroundColor: "{colors.paper-white}"
     textColor: "{colors.ink-secondary}"
@@ -126,7 +123,7 @@ Rules:
 - The Serif Speaks Once Rule. DM Serif Display appears in the hero title and in stat numerals, nowhere else — not in card names, not in section headings, not in buttons.
 - The Single Shelf Rule. One column, one maximum width, one reading order.
 - The Whisper Rule. No shadow exceeds 8% alpha in light mode, and no element rises more than 3px on hover.
-- The Pill-or-Plate Rule. Interactive chips are pills (100px).
+- The Pill-or-Plate Rule. Controls are pills (100px).
 Don't:
 - Don't introduce a third chromatic hue, a gradient as decoration, or a coloured glow.
 - Don't use TRMNL Coral for buttons, badges, active states, or emphasis — it is attribution only.
@@ -134,13 +131,15 @@ Don't:
 - Don't invent a radius outside 4px, 12px, and 100px.
 - Don't exceed 8% shadow alpha in light mode or lift more than 3px on hover.
 - Don't introduce a build step, framework, or package manager to reach a design goal; this system ships as plain CSS with no pipeline.
+- Don't generate shelves, captions, or groupings from the API's category strings.
 - Don't centre the hero or the card content.
 Do:
 - Do declare colour as OKLCH tokens in both theme blocks and reference them as `var(--token)`.
-- Do keep every interactive target at a 44px minimum height, and 32px only for chips inside a card.
+- Do keep every interactive target at a 44px minimum height; the system has no smaller controls.
+- Do give every plate a designed failure state, so a dead screenshot URL can never render as a blank rectangle.
+- Do keep shelves and plate captions hand-written.
 - Do draw focus as `outline: 2px solid var(--accent)` with `outline-offset: 2px` on every focusable element.
-- Do gate hover lift and scale behind `@media (hover: hover)`, and silence entrance, shimmer, spin, and scale under `prefers-reduced-motion: reduce`.
-- Do separate surfaces with a 1px rule token first, and reach for a shadow only when a card needs to detach from the ground.
-- (+1 more)
+- (+3 more)
 Components (7): Filter Pill, Tag, Card Action Primary, Card Action Secondary, Theme Toggle, Plugin Card, Hero Stat
+Map: data/recipe-notes.json
 Full: .impeccable/design-full.md (read a section when you need its detail)

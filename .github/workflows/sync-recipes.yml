@@ -62,6 +62,40 @@ jobs:
               f.write("\n")
 
           print(f"Updated: {len(new_data['data'])} plugins written")
+
+          # Verify every screenshot URL still resolves. The card has a designed
+          # fallback plate, so a dead URL is not a blank page — but it is a
+          # content bug worth surfacing. Warn per recipe; fail only when
+          # nothing resolves (systemic), so one upstream 403 cannot leave this
+          # workflow permanently red.
+          checked = 0
+          bad = []
+          for plugin in new_data["data"]:
+              url = plugin.get("screenshot_url")
+              if not url:
+                  continue
+              checked += 1
+              try:
+                  req = urllib.request.Request(url, method="HEAD",
+                                               headers={"User-Agent": "Mozilla/5.0 (compatible; GitHubActions recipe sync)"})
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      if resp.status >= 400:
+                          bad.append((plugin["name"], url, resp.status))
+              except urllib.error.HTTPError as error:
+                  bad.append((plugin["name"], url, error.code))
+              except urllib.error.URLError as error:
+                  bad.append((plugin["name"], url, f"network: {error.reason}"))
+
+          if bad:
+              print(f"\n::warning::Screenshot URLs not resolving ({len(bad)} of {checked}) — the page shows a fallback plate for these:")
+              for name, url, status in bad:
+                  print(f"::warning::{name}: {status} {url}")
+          else:
+              print(f"Verified: {checked} screenshot URLs resolved")
+
+          if checked and len(bad) == checked:
+              print("\nEvery screenshot URL failed; treating this as systemic.", file=sys.stderr)
+              sys.exit(1)
           EOF
 
       - name: Commit updated recipes.json

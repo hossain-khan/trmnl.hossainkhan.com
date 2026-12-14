@@ -55,6 +55,19 @@ The file is an object with a `data` array. `script.js` reads only these fields:
 
 **Untouched fields:** `user_id`, `recipe_url`, `icon_content_type`, `author_bio.keyname`, `author_bio.email_address`.
 
+### Curated presentation data (`data/recipe-notes.json`)
+
+`recipes.json` is machine-written every week, so anything hand-written lives in a separate file that the sync never touches:
+
+| Field | Usage |
+|-------|-------|
+| `shelves[]` | `id`, `label`, `note`, and an ordered `ids` list — the three hand-written shelves |
+| `notes[id].summary` | One-sentence card summary, title echo stripped, ≤76 characters so it fits two lines |
+| `notes[id].refresh` | Refresh cadence transcribed from the listing (`hourly`, `daily`, `live`, `15 min`) |
+| `notes[id].setup` | Setup burden transcribed from the listing (`shared album`, `location`, `Place ID`, `station`, `theme`, `no setup`) |
+
+No structured refresh/setup data exists in the TRMNL API — `custom_fields` duplicates `author_bio` — so these values are transcribed from each listing's prose, never invented. A recipe without an entry still renders (API copy, no caption) and lands in a "More recipes" shelf.
+
 ### Plugin Inventory (9 total — snapshot 2026-12-14)
 
 Sorted newest-first, matching the on-page order.
@@ -87,23 +100,24 @@ These figures are a dated snapshot; the page itself recomputes them from `data/r
 │  Hero                                                │
 │  - Eyebrow: "trmnl.hossainkhan.com"                  │
 │  - Title:   "Plugins for TRMNL"  (TRMNL in coral)    │
-│  - Subtitle: open-source recipes, built to be        │
-│              installed, forked, and remixed          │
-│  - Stats:   [9 plugins] [444 installs] [29 forks]    │
+│  - Subtitle: open-source recipes for the e-ink         │
+│              display platform (one line)              │
+│  - Stats:   [9 plugins] [444 installs] [29 forks]     │
 ├──────────────────────────────────────────────────────┤
-│  Filter bar — sticky, blurred, 1px bottom rule       │
-│  [All] [Calendar] [Discovery] [Education] ...        │
-├──────────────────────────────────────────────────────┤
+│  Shelf: AT A GLANCE  Times, routes and bins — ...     │
 │  Plugin grid — auto-fill, 320px min column           │
 │  ┌──────────┐ ┌──────────┐ ┌──────────┐             │
 │  │ 16:9 shot│ │ 16:9 shot│ │ 16:9 shot│             │
+│  │ caption  │ │ caption  │ │ caption  │             │
 │  │ icon name│ │ icon name│ │ icon name│             │
-│  │ desc x3  │ │ desc x3  │ │ desc x3  │             │
-│  │ [tags]   │ │ [tags]   │ │ [tags]   │             │
+│  │ desc x2  │ │ desc x2  │ │ desc x2  │             │
 │  │ stats date│ │stats date│ │stats date│            │
-│  │ Install  │ │ Install  │ │ Install  │             │
+│  │ [Install] │ │ [Install] │ │ [Install] │            │
 │  └──────────┘ └──────────┘ └──────────┘             │
-│  ... (all 9, newest first)                           │
+├──────────────────────────────────────────────────────┤
+│  Shelf: ON THE WALL  Photo plates for a display ...   │
+│  Shelf: FOR FUN  Quotes and small discoveries ...     │
+│  (9 plugins total, grouped across 3 shelves)          │
 ├──────────────────────────────────────────────────────┤
 │  Footer — "Built for TRMNL" · hossainkhan.com · GitHub│
 └──────────────────────────────────────────────────────┘
@@ -115,43 +129,46 @@ These figures are a dated snapshot; the page itself recomputes them from `data/r
 
 ### 1. Hero
 
-- Eyebrow (`trmnl.hossainkhan.com`), display title, subtitle, then three inline stats
+- Eyebrow (`trmnl.hossainkhan.com`), display title, then one baseline row: subtitle on the left, three stats on the right
 - Stats are computed at load: plugin count, total installs, total forks
-- Counters animate up over 700ms after the hero entrance, and render instantly when `prefers-reduced-motion` is set
-- Elements enter in a 600ms stagger (eyebrow → title → subtitle → stats)
+- Counters animate up over 600ms, and render instantly when `prefers-reduced-motion` is set
+- The hero is deliberately shallow (~190px): the first Install must be visible without scrolling (624px at 1440×900, 663px at 390×844)
 
-### 2. Filter Bar
+### 2. Shelves
 
-- Sticky at `top: 0` with an 85%-opaque page-ground background and 8px backdrop blur
-- One button per unique category, extracted from the data and sorted alphabetically. Currently: `all`, `calendar`, `discovery`, `education`, `entertainment`, `environment`, `games`, `humor`, `images`, `life`, `personal`, `productivity`, `travel`
-- Active state is `aria-pressed="true"`, filled with ink (not colour alone)
-- Clicking a card tag also filters, and matching tags highlight
-- Below 640px the row becomes a single horizontally scrolling line with the scrollbar hidden
-- Result counts are announced through an `aria-live="polite"` region (`filterStatus`)
+- Three hand-written shelves, defined in `data/recipe-notes.json`, in this order:
+  1. **At a glance** — "Times, routes and bins — the things you check without thinking."
+  2. **On the wall** — "Photo plates for a display that sits in a room, not a window."
+  3. **For fun** — "Quotes and small discoveries for days that need one."
+- Each shelf opens with a 1px hairline and a baseline row: uppercase label plus its one-line note
+- Cards sort by installs within a shelf, so each shelf leads with its strongest evidence
+- A recipe not listed in any shelf lands in a trailing "More recipes" shelf, so a newly published plugin is never dropped
+- There is no filter UI, no tag controls, and no sticky bar
 
 ### 3. Plugin Card
 
 Per card, top to bottom:
 
-- **Screenshot** — 16:9 plate from `screenshot_url`, lazy-loaded, hidden gracefully on error
+- **Screenshot** — 16:9 plate from `screenshot_url`, lazy-loaded. On error the image is hidden and a designed fallback plate shows the plugin icon and name inside a ruled inset frame
+- **Plate caption** — refresh cadence · setup burden, transcribed from the listing into `data/recipe-notes.json`; omitted when a recipe has no curated facts
 - **Icon + name** — 28px icon, name at weight 600
-- **Description** — HTML stripped, truncated to 200 characters, clamped to 3 lines
-- **Tags** — one pill per category, clickable to filter
+- **Description** — the curated summary (one sentence, title echo stripped), clamped to 2 lines at 15px. Without a curated entry it falls back to the first sentence of the API description, cut on a word boundary
 - **Meta row** — install count (hidden at 0), fork count, publish month; pinned to the card bottom above a hairline
-- **Actions** — "Install" always; "GitHub" when `github_url` exists; "Docs" when `learn_more_url` exists. All open in a new tab with `rel="noopener noreferrer"`
+- **Actions** — a filled **Install** pill first, then "GitHub" when `github_url` exists and "Docs" when `learn_more_url` exists as quiet text actions. All open in a new tab with `rel="noopener noreferrer"`
 
-Cards enter with a 500ms rise, staggered 60ms apart, triggered by an `IntersectionObserver` (with an immediate-show fallback).
+Cards are visible by default. The entrance is an additive 500ms rise via `IntersectionObserver`, so a skipped observer can never leave a card invisible.
 
 ### 4. Footer
 
 - "Built for TRMNL" link (coral), author site `hossainkhan.com`, GitHub profile
 - There is no contact email or copyright line in the current footer
 
-### 5. Loading, Empty, and Error States
+### 5. Loading and Error States
 
 - **Loading:** six shimmering skeleton cards render immediately; shimmer is disabled under reduced motion
-- **Empty filter result:** "No plugins in this category…" with a reset-to-all button
-- **Data fetch failure:** the grid clears and shows an inline message linking to GitHub; the error is also logged to the console
+- **Data fetch failure:** the shelves clear and show an inline message linking to GitHub; the error is also logged to the console
+- **Broken screenshot:** per-card fallback plate (see Plugin Card); the weekly sync also HEAD-checks every screenshot URL, raising a workflow warning for each one that fails, and failing the job only when every URL fails (systemic) so a single upstream 403 cannot leave the workflow permanently red
+- **Missing curated notes:** `data/recipe-notes.json` is optional — the page still renders, using API copy and no captions
 
 ---
 
@@ -163,9 +180,9 @@ Cards enter with a 500ms rise, staggered 60ms apart, triggered by an `Intersecti
 |---------|----------------|
 | Markup | `index.html` — one page, semantic landmarks |
 | Styling | `style.css` — CSS custom properties for tokens, light/dark themes |
-| Data | `data/recipes.json` fetched at runtime (`DATA_URL`) |
+| Data | `data/recipes.json` (synced) + `data/recipe-notes.json` (hand-curated), fetched at runtime |
 | Interactivity | `script.js` — vanilla, IIFE-scoped, no dependencies |
-| Offline | `sw.js` — registered for image caching |
+| Offline | `sw.js` — registered for image caching only |
 | Hosting | GitHub Pages via `.github/workflows/deploy.yml`; Cloudflare Workers via `wrangler.toml` |
 | Images | Loaded directly from TRMNL's public S3 URLs |
 | Fonts | Google Fonts: DM Serif Display + Instrument Sans |
@@ -175,8 +192,9 @@ Cards enter with a 500ms rise, staggered 60ms apart, triggered by an `Intersecti
 - **No build tools** — no Node.js, bundler, or SSG in the runtime path
 - **No frameworks** — vanilla HTML/CSS/JS only
 - **Responsive** — 1 column below 640px, up to 3 above, by grid auto-fill
-- **Accessible** — semantic landmarks, `aria-pressed` state, `aria-live` filter announcements, `sr-only` stat labels, 44px interactive targets, visible focus rings, reduced-motion support
+- **Accessible** — semantic landmarks, `sr-only` labels on glyph stats, 44px interactive targets, visible focus rings, reduced-motion support, and no interactive element that isn't a real link or button
 - **Appearance** — light and dark themes; system preference by default, toggle persisted in `localStorage`
+- **Curated, not generated** — shelves, summaries, and plate captions are hand-written; the API cannot supply them
 
 ### Data Refresh
 
@@ -193,6 +211,7 @@ trmnl.hossainkhan.com/
 ├── script.js                  # Fetch, render, filter, theme
 ├── sw.js                      # Service worker (image cache)
 ├── data/recipes.json          # Plugin data — weekly synced, do not hand-edit
+├── data/recipe-notes.json     # Hand-curated shelves, summaries, refresh/setup facts
 ├── favicon.svg
 ├── og-image-gen.webp          # Open Graph / Twitter image (referenced in index.html)
 ├── og-image.png, og-image-gen.png  # Older/source variants, not referenced
@@ -216,7 +235,7 @@ trmnl.hossainkhan.com/
 - Contact form
 - Blog, changelog, or guides content
 - Featuring other authors' plugins
-- Sort controls (order is fixed to newest-first)
+- User-adjustable sort controls (order is fixed: shelves are curated, cards sort by installs)
 - Build pipeline / SSG
 
 ---
@@ -231,10 +250,12 @@ trmnl.hossainkhan.com/
 
 ## Success Criteria
 
-- All 9 plugins render from `data/recipes.json`, newest first
+- All 9 plugins render from `data/recipes.json`, grouped into the three curated shelves
+- Every card shows a filled Install pill, and the first one sits above the fold at 1440×900 and 390×844
 - Aggregate stats match the sum of the JSON on every load
 - Each card links to the correct TRMNL recipe, GitHub repo, and docs page where present
-- Category filtering works by button and by tag, with the empty state reachable and resettable
+- Every card carries a plate caption of transcribed refresh/setup facts, or none when uncurated
+- A failed screenshot renders a designed fallback plate, never a blank rectangle
 - Theme choice persists across reloads; both themes meet WCAG AA
 - Reduced-motion users see no entrance or shimmer animation
 - Usable at 320px width through desktop, with no horizontal overflow
