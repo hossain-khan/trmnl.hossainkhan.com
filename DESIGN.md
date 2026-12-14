@@ -144,8 +144,8 @@ Do:
 - Do keep every interactive target at a 44px minimum height; the system has no smaller controls.
 - Do give every plate a designed failure state, so a dead screenshot URL can never render as a blank rectangle.
 - Do keep shelves and plate captions hand-written.
-- Do draw focus as `outline: 2px solid var(--accent)` with `outline-offset: 2px` on every focusable element.
-- (+3 more)
+- Do paint real values and animate only opacity.
+- (+4 more)
 Components (7): Install Pill, Quiet Action, Shelf Header, Plugin Card, Fallback Plate, Theme Toggle, Hero Stat
 Map: data/recipe-notes.json
 Full: .impeccable/design-full.md (read a section when you need its detail)

@@ -131,7 +131,7 @@ The medium being honoured is e-ink itself: high contrast, generous whitespace, s
 - One chromatic accent (Press Ink) plus TRMNL's coral reserved strictly for brand attribution
 - Hairline borders at 1px, shadows at whisper strength
 - 44px minimum interactive height, every focus ring a 2px Press Ink outline with 2px offset
-- Purposeful motion only: staggered hero entrance, card rise, screenshot scale, 3px hover lift
+- Purposeful motion only: staggered hero entrance, card rise, screenshot scale, stat fade, 3px hover lift
 
 ## Colors
 
@@ -231,9 +231,9 @@ Screenshots are clipped to a fixed **16:9** plate (`aspect-ratio: 16/9`) with `o
 
 **Theme Toggle.** A 44px circle fixed 16px from the top-right (12px on mobile), Paper White on Rule Subtle, Ink Secondary icon. Rendered as a single button whose sun/moon SVGs swap by theme; hover raises scale to 1.05 with Rule Emphasis border, click spins 180° over 350ms. Focus is a 2px Press Ink outline at 2px offset.
 
-**Hero.** Left-aligned, not centred: an uppercase 0.05em eyebrow in Ink Tertiary, the Display title with the word "TRMNL" set in coral, then one baseline row holding the subtitle in Ink Secondary on the left and the three stats on the right. Stats pair a serif numeral with an Instrument Sans label on the baseline, separated by 24px. The row wraps to two lines under 640px. Total hero height stays near 190px so the first Install is visible without scrolling.
+**Hero.** Left-aligned, not centred: an uppercase 0.05em eyebrow in Ink Tertiary, the Display title with the word "TRMNL" set in coral, then one baseline row holding the subtitle in Ink Secondary on the left and the three stats on the right. Stats pair a serif numeral with an Instrument Sans label on the baseline, separated by 24px. The row wraps to two lines under 640px. Total hero height stays near 190px so the first Install is visible without scrolling. Stats are painted at their final values on the first frame — the only motion is a 400ms opacity fade — because a number that animates through zero is briefly a wrong number on a page whose credibility rests on accurate API data.
 
-**Shelf Header.** The only structural division on the page, and it must outrank a card name: the label is Instrument Sans 600 at the `label` scale's large step (18–20px, `--text-lg`) with 0.08em tracking, uppercase, Ink Primary. A 1px Rule Subtle hairline sits 16px above it, and its one-line note follows on the baseline in Ink Secondary at 14px. Separation above the rule is 48px (32px on mobile) against 12px below the label, so the header groups with its own cards rather than floating between two sections. Shelves are hand-written, three to four of them, ordered by the author's judgment — never generated from category metadata.
+**Shelf Header.** The only structural division on the page, and it must outrank a card name: the label is Instrument Sans 600 at the `label` scale's large step (18–20px, `--text-lg`) with 0.08em tracking, uppercase, Ink Primary. A 1px Rule Subtle hairline sits 16px above it, and its one-line note follows on the baseline in Ink Secondary at 14px. Separation above the rule is 48px (32px on mobile) against 12px below the label, so the header groups with its own cards rather than floating between two sections. Shelves are hand-written, three of them, three plugins each so every shelf is one complete row at desktop width — ordered by the author's judgment, never generated from category metadata.
 
 **Plugin Card.** The signature component. A 12px plate on Paper White with a Rule Subtle hairline, `--shadow-card`, `overflow: hidden`, and a column flex layout. Five bands, top to bottom: a 16:9 screenshot plate on Plate Gray with a bottom hairline; a plate caption carrying only the facts the recipe listing states (refresh · setup); a body with 28px icon, 600-weight name and a two-line clamped summary at 15px; a metadata row pinned to the bottom (`margin-top: auto`) above a hairline, with 14px stat icons; then the action row. Hover is gated by `@media (hover: hover)` and lifts 3px over 200ms while swelling the screenshot 3%; active returns to 0 in 80ms. Cards are visible by default — the entrance animation is additive, so a skipped observer (jump-scroll, capture, print) can never leave a card invisible.
 
@@ -256,6 +256,7 @@ Screenshots are clipped to a fixed **16:9** plate (`aspect-ratio: 16/9`) with `o
 - **Do** keep every interactive target at a 44px minimum height; the system has no smaller controls.
 - **Do** give every plate a designed failure state, so a dead screenshot URL can never render as a blank rectangle.
 - **Do** keep shelves and plate captions hand-written. Curated judgment is the point; a generated taxonomy is not a shelf.
+- **Do** paint real values and animate only opacity. A number that counts up from zero is a wrong number for as long as it runs.
 - **Do** draw focus as `outline: 2px solid var(--accent)` with `outline-offset: 2px` on every focusable element.
 - **Do** gate hover lift and scale behind `@media (hover: hover)`, and silence entrance, shimmer, spin, and scale under `prefers-reduced-motion: reduce`.
 - **Do** separate surfaces with a 1px rule token first, and reach for a shadow only when a card needs to detach from the ground.
