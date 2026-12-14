@@ -96,6 +96,30 @@ jobs:
           if checked and len(bad) == checked:
               print("\nEvery screenshot URL failed; treating this as systemic.", file=sys.stderr)
               sys.exit(1)
+
+          # Curation check: a recipe with no entry in data/recipe-notes.json
+          # still renders, but under "More recipes" with no plate caption.
+          # That degrades quietly, so say it out loud here.
+          with open("data/recipe-notes.json") as f:
+              notes = json.load(f)
+
+          shelved = {str(i) for shelf in notes.get("shelves", []) for i in shelf.get("ids", [])}
+          curated = set(notes.get("notes", {}))
+          live = {str(p["id"]): p["name"] for p in new_data["data"]}
+
+          unshelved = [(i, n) for i, n in live.items() if i not in shelved]
+          uncurated = [(i, n) for i, n in live.items() if i not in curated]
+          stale = sorted((shelved | curated) - set(live))
+
+          for pid, name in unshelved:
+              print(f"::warning::{name} ({pid}) is in no shelf — it will render under 'More recipes'. Add its id to a shelf in data/recipe-notes.json.")
+          for pid, name in uncurated:
+              print(f"::warning::{name} ({pid}) has no curated entry — its card shows no plate caption. Add summary/refresh/setup to data/recipe-notes.json.")
+          for pid in stale:
+              print(f"::warning::data/recipe-notes.json references id {pid}, which is not in the synced data. Remove or correct it.")
+
+          if not unshelved and not uncurated and not stale:
+              print(f"Curated: all {len(live)} recipes shelved and captioned")
           EOF
 
       - name: Commit updated recipes.json

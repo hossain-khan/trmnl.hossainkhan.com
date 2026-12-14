@@ -4,7 +4,7 @@
 
 ## Overview
 
-A static portfolio site showcasing every TRMNL e-ink display plugin published by Hossain Khan. It is a single public gallery: plugin screenshots, plain-text descriptions, category tags, live adoption numbers, and links to install or read the source.
+A static portfolio site showcasing every TRMNL e-ink display plugin published by Hossain Khan. It is a single public gallery: plugin screenshots, transcribed refresh/setup facts, one-line summaries, live adoption numbers, and links to install or read the source.
 
 **Target URL:** `https://trmnl.hossainkhan.com`
 **Hosting:** GitHub Pages (primary, auto-deploy from `main`) and Cloudflare Workers static assets (`wrangler.toml`)
@@ -41,7 +41,7 @@ The file is an object with a `data` array. `script.js` reads only these fields:
 |-------|------|-------|-------------------|
 | `name` | `data[].name` | Card title (`<h2>`) | Yes |
 | `description` | `data[].author_bio.description` | Card body — HTML stripped, then truncated to 200 chars | Yes |
-| `category` | `data[].author_bio.category` | Comma-separated tags, e.g. `"life,personal"`; each becomes a clickable tag | Yes |
+| `category` | `data[].author_bio.category` | **Unused.** Present in the synced file, but nothing reads it: shelves replaced category filtering. Do not build on it. | Yes |
 | `github_url` | `data[].author_bio.github_url` | "GitHub" secondary action | Yes |
 | `learn_more_url` | `data[].author_bio.learn_more_url` | "Docs" secondary action, rendered only when present | 7 of 9 |
 | `icon_url` | `data[].icon_url` | 28px card icon, `object-fit: contain` | Yes |
@@ -168,7 +168,7 @@ Cards are visible by default. The entrance is an additive 500ms rise via `Inters
 - **Loading:** six shimmering skeleton cards render immediately; shimmer is disabled under reduced motion
 - **Data fetch failure:** the shelves clear and show an inline message linking to GitHub; the error is also logged to the console
 - **Broken screenshot:** per-card fallback plate (see Plugin Card); the weekly sync also HEAD-checks every screenshot URL, raising a workflow warning for each one that fails, and failing the job only when every URL fails (systemic) so a single upstream 403 cannot leave the workflow permanently red
-- **Missing curated notes:** `data/recipe-notes.json` is optional — the page still renders, using API copy and no captions
+- **Missing curated notes:** `data/recipe-notes.json` is optional — the page still renders, using API copy and no captions. The weekly sync raises a GitHub warning naming each recipe that is in no shelf, has no curated entry, or leaves a stale id behind, so degradation is reported rather than assumed
 
 ---
 
