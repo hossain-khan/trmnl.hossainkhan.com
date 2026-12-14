@@ -45,7 +45,7 @@ The file is an object with a `data` array. `script.js` reads only these fields:
 | `github_url` | `data[].author_bio.github_url` | "GitHub" secondary action | Yes |
 | `learn_more_url` | `data[].author_bio.learn_more_url` | "Docs" secondary action, rendered only when present | 7 of 9 |
 | `icon_url` | `data[].icon_url` | 28px card icon, `object-fit: contain` | Yes |
-| `screenshot_url` | `data[].screenshot_url` | 16:9 card screenshot, lazy-loaded from TRMNL S3 | Yes |
+| `screenshot_url` | `data[].screenshot_url` | 5:3 card screenshot (800x480 native), lazy-loaded from TRMNL S3 | Yes |
 | `published_at` | `data[].published_at` | Sort key (newest first) and "Mon YYYY" label | Yes |
 | `stats.installs` | `data[].stats.installs` | Card stat; hidden when 0 | Yes |
 | `stats.forks` | `data[].stats.forks` | Card stat; always shown | Yes |
@@ -107,7 +107,7 @@ These figures are a dated snapshot; the page itself recomputes them from `data/r
 │  Shelf: AT A GLANCE  Times, routes and bins — ...     │
 │  Plugin grid — auto-fill, 320px min column           │
 │  ┌──────────┐ ┌──────────┐ ┌──────────┐             │
-│  │ 16:9 shot│ │ 16:9 shot│ │ 16:9 shot│             │
+│  │ 5:3 shot │ │ 5:3 shot │ │ 5:3 shot │             │
 │  │ caption  │ │ caption  │ │ caption  │             │
 │  │ icon name│ │ icon name│ │ icon name│             │
 │  │ desc x2  │ │ desc x2  │ │ desc x2  │             │
@@ -148,7 +148,7 @@ These figures are a dated snapshot; the page itself recomputes them from `data/r
 
 Per card, top to bottom:
 
-- **Screenshot** — 16:9 plate from `screenshot_url`, lazy-loaded. On error the image is hidden and a designed fallback plate shows the plugin icon and name inside a ruled inset frame
+- **Screenshot** — 5:3 plate from `screenshot_url` with `object-fit: contain`, so the 800x480 source is never cropped; lazy-loaded. The plate is itself an install link (`tabindex="-1"` + `aria-hidden="true"`, a mouse affordance only). On error the image is hidden and a designed fallback plate shows the plugin icon, name and `Preview unavailable`, and the failed URL is logged to the console
 - **Plate caption** — refresh cadence · setup burden, transcribed from the listing into `data/recipe-notes.json`; omitted when a recipe has no curated facts
 - **Icon + name** — 28px icon, name at weight 600
 - **Description** — the curated summary (one sentence, title echo stripped), clamped to 2 lines at 15px. Without a curated entry it falls back to the first sentence of the API description, cut on a word boundary
