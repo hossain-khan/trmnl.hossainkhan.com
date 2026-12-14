@@ -631,12 +631,14 @@ img {
 }
 
 /* ---------- Hero staggered entrance ---------- */
+/* Additive, like the cards: content is visible by default and the animation
+   only adds the entrance. `backwards` (not `forwards`) means nothing starts
+   hidden — if the animation never runs, the hero still shows. */
 .hero__eyebrow,
 .hero__title,
 .hero__subtitle,
 .hero__stats {
-  opacity: 0;
-  animation: hero-enter 600ms var(--ease-out-expo) forwards;
+  animation: hero-enter 600ms var(--ease-out-expo) backwards;
 }
 
 .hero__eyebrow  { animation-delay: 0ms; }
@@ -694,6 +696,23 @@ img {
   .hero__stats {
     opacity: 1;
     animation: none;
+  }
+
+  /* Transitions, not just keyframes: the hover lift and the theme cross-fade
+     are motion too. */
+  body,
+  a,
+  .theme-toggle,
+  .plugin-card,
+  .plugin-card__screenshot,
+  .card-action,
+  .site-footer {
+    transition: none;
+  }
+
+  .plugin-card:hover,
+  .plugin-card:active {
+    transform: none;
   }
 
   .theme-toggle:hover {
