@@ -130,15 +130,14 @@ These figures are a dated snapshot; the page itself recomputes them from `data/r
 ### 1. Hero
 
 - Eyebrow (`trmnl.hossainkhan.com`), display title, then one baseline row: subtitle on the left, three stats on the right
-- Stats are computed at load: plugin count, total installs, total forks
-- Counters animate up over 600ms, and render instantly when `prefers-reduced-motion` is set
-- The hero is deliberately shallow (~190px): the first Install must be visible without scrolling (624px at 1440×900, 663px at 390×844)
+- Stats are computed at load and painted at their final values immediately; a 400ms opacity fade is the only motion, skipped under `prefers-reduced-motion`. They never count up from zero (critique finding F30: a transient wrong total on a page whose credibility is accurate API data)
+- The hero is deliberately shallow (~190px): the first Install must be visible without scrolling (630px at 1440×900, 663px at 390×844)
 
 ### 2. Shelves
 
-- Three hand-written shelves, defined in `data/recipe-notes.json`, in this order:
-  1. **At a glance** — "Times, routes and bins — the things you check without thinking."
-  2. **On the wall** — "Photo plates for a display that sits in a room, not a window."
+- Three hand-written shelves, defined in `data/recipe-notes.json`, in this order — three plugins each, so every shelf renders as one complete row at desktop width:
+  1. **At a glance** — "Times, routes and prayer hours — the things you check without thinking."
+  2. **On the wall** — "Photos and notices — the things you look at rather than check."
   3. **For fun** — "Quotes and small discoveries for days that need one."
 - Each shelf opens with a 1px hairline and a baseline row: uppercase label plus its one-line note
 - Cards sort by installs within a shelf, so each shelf leads with its strongest evidence

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T21:23:25Z",
+  "generatedAt": "2026-12-14T21:48:29Z",
   "title": "Design System: TRMNL Plugins by Hossain Khan",
   "extensions": {
     "colorMeta": {
@@ -193,6 +193,11 @@
         "name": "skeleton-shimmer",
         "value": "1.5s ease-in-out infinite, background-position 200% to -200%",
         "purpose": "Loading placeholders; never animates position."
+      },
+      {
+        "name": "stat-enter",
+        "value": "400ms cubic-bezier(0.25, 1, 0.5, 1), opacity 0 to 1",
+        "purpose": "Hero stats fade in at their final values; they never count up from zero."
       }
     ],
     "breakpoints": [
@@ -266,7 +271,7 @@
       "name": "Hero Stat",
       "kind": "custom",
       "refersTo": "stat-number",
-      "description": "Serif numeral with a sans label on the baseline; the only serif besides the h1.",
+      "description": "Serif numeral with a sans label on the baseline; painted at its final value with an opacity fade only.",
       "html": "<div class=\"ds-hero-stats\"><div class=\"ds-stat\"><span class=\"ds-stat__number\">9</span><span class=\"ds-stat__label\">plugins</span></div><div class=\"ds-stat\"><span class=\"ds-stat__number\">444</span><span class=\"ds-stat__label\">installs</span></div></div>",
       "css": ".ds-hero-stats { display:flex; flex-wrap:wrap; gap:1rem 1.5rem; } .ds-stat { display:flex; align-items:baseline; gap:0.5rem; } .ds-stat__number { font-family:var(--font-display, 'DM Serif Display', Georgia, serif); font-size:var(--text-xl, 2rem); font-weight:400; line-height:1.15; color:var(--text-primary, oklch(18% 0.01 70)); } .ds-stat__label { font-family:var(--font-body, 'Instrument Sans', system-ui, sans-serif); font-size:var(--text-sm, 0.875rem); font-weight:500; color:var(--text-tertiary, oklch(55% 0.008 70)); }"
     }
@@ -319,6 +324,7 @@
       "**Do** keep every interactive target at a 44px minimum height; the system has no smaller controls.",
       "**Do** give every plate a designed failure state, so a dead screenshot URL can never render as a blank rectangle.",
       "**Do** keep shelves and plate captions hand-written. Curated judgment is the point; a generated taxonomy is not a shelf.",
+      "**Do** paint real values and animate only opacity. A number that counts up from zero is a wrong number for as long as it runs.",
       "**Do** draw focus as `outline: 2px solid var(--accent)` with `outline-offset: 2px` on every focusable element.",
       "**Do** gate hover lift and scale behind `@media (hover: hover)`, and silence entrance, shimmer, spin, and scale under `prefers-reduced-motion: reduce`.",
       "**Do** separate surfaces with a 1px rule token first, and reach for a shadow only when a card needs to detach from the ground.",

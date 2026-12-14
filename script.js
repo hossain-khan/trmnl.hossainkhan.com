@@ -129,38 +129,16 @@
       totalForks += (p.stats && p.stats.forks) || 0;
     });
 
+    // Paint the real totals immediately. Counting up from zero briefly shows
+    // wrong numbers on a page whose whole credibility claim is accurate API
+    // data, so the only motion here is the fade on .stat.
     heroStats.innerHTML =
-      '<div class="stat"><span class="stat__number" data-target="' + plugins.length + '">0</span><span class="stat__label">plugins</span></div>' +
-      '<div class="stat"><span class="stat__number" data-target="' + totalInstalls + '">0</span><span class="stat__label">installs</span></div>' +
-      '<div class="stat"><span class="stat__number" data-target="' + totalForks + '">0</span><span class="stat__label">forks</span></div>';
-
-    // Animate counters after hero entrance (skip if reduced motion)
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      heroStats.querySelectorAll('.stat__number[data-target]').forEach(function (el) {
-        el.textContent = el.getAttribute('data-target');
-      });
-    } else {
-      setTimeout(animateStatCounters, 200);
-    }
+      '<div class="stat"><span class="stat__number">' + plugins.length + '</span><span class="stat__label">plugins</span></div>' +
+      '<div class="stat"><span class="stat__number">' + totalInstalls + '</span><span class="stat__label">installs</span></div>' +
+      '<div class="stat"><span class="stat__number">' + totalForks + '</span><span class="stat__label">forks</span></div>';
   }
 
-  function animateStatCounters() {
-    heroStats.querySelectorAll('.stat__number[data-target]').forEach(function (el) {
-      var target = parseInt(el.getAttribute('data-target'), 10);
-      var duration = 600;
-      var startTime = null;
 
-      function step(timestamp) {
-        if (!startTime) startTime = timestamp;
-        var progress = Math.min((timestamp - startTime) / duration, 1);
-        var eased = 1 - Math.pow(1 - progress, 4);
-        el.textContent = Math.round(eased * target);
-        if (progress < 1) requestAnimationFrame(step);
-      }
-
-      requestAnimationFrame(step);
-    });
-  }
 
   function renderCard(plugin, note) {
     var bio = plugin.author_bio || {};
