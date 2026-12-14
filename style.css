@@ -371,20 +371,24 @@ img {
   }
 }
 
-/* Plate — the e-ink screenshot, matted and ruled */
+/* Plate — the e-ink screenshot at its native 5:3, matted and ruled.
+   The source is 800x480; a 16:9 frame with `cover` used to shave ~14px off
+   the top and bottom of every screenshot, slicing status bars mid-glyph. */
 .plugin-card__plate {
   position: relative;
+  display: block;
   background: var(--screenshot-bg);
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 5 / 3;
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
+  text-decoration: none;
 }
 
 .plugin-card__screenshot {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform var(--duration-slow) var(--ease-out-quart);
 }
 
@@ -475,6 +479,29 @@ img {
   color: var(--text-primary);
   line-height: 1.3;
   overflow-wrap: break-word;
+}
+
+/* The name is an install link; the plate above it is the same destination. */
+.plugin-card__name-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.plugin-card__name-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.plugin-card__name-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.plugin-card__fallback-note {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
 }
 
 .plugin-card__desc {

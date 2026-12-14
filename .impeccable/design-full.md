@@ -151,7 +151,7 @@ A near-monochrome palette warmed toward paper, with one cool ink accent as the o
 - **Rule Subtle** (oklch(88% 0.005 70) light / oklch(26% 0.01 250) dark): every default 1px hairline — card outline, dividers, footer top.
 - **Rule Emphasis** (oklch(78% 0.008 70) light / oklch(35% 0.01 250) dark): the same hairline under interaction, when a card or pill is hovered.
 - **Plate Gray** (oklch(92% 0.005 70) light / oklch(16% 0.008 250) dark): the mat a screenshot sits on before and while it loads, and the ground of a fallback plate.
-- **TRMNL Coral** (#F8654B): platform attribution only — the TRMNL word in the hero title and the TRMNL footer link. It is a brand mark, never a UI accent.
+- **TRMNL Coral** (#F8654B): platform attribution only — the TRMNL word in the hero title and the TRMNL footer link. It is a brand mark, never a UI accent. **Accepted exception:** at 2.80:1 on Rag Paper it fails AA (3:1 needed at 48px, 4.5:1 at 14px). The exact brand hex was chosen deliberately over a text-safe darker coral; do not "fix" it without the owner's decision, and never extend it to other text.
 
 Dark mode retints the neutrals toward a cool hue angle (250) while keeping the text warm (hue 70), which is what stops it reading as grey-on-grey.
 
@@ -221,7 +221,7 @@ Three radii, each with a job, and nothing in between: **4px** for small affordan
 
 Borders are always 1px, never 2px, and always a rule token. Where a shape needs to feel more present, the border colour moves from Rule Subtle to Rule Emphasis rather than getting thicker.
 
-Screenshots are clipped to a fixed **16:9** plate (`aspect-ratio: 16/9`) with `object-fit: cover`, so plugin artwork of different proportions never breaks the grid's rhythm. Icons are 28px squares at 4px radius with `object-fit: contain`, deliberately allowed to keep their own aspect ratio against Plate Gray.
+Screenshots sit in a fixed **5:3** plate (`aspect-ratio: 5 / 3`) with `object-fit: contain`, matching the 800x480 source exactly so the device panel is the frame and nothing is cropped. A 16:9 frame with `cover` used to shave ~14px off the top and bottom of every screenshot, slicing status bars mid-glyph. Icons are 28px squares at 4px radius with `object-fit: contain`, deliberately allowed to keep their own aspect ratio against Plate Gray.
 
 ### Named Rules
 
@@ -235,7 +235,7 @@ Screenshots are clipped to a fixed **16:9** plate (`aspect-ratio: 16/9`) with `o
 
 **Shelf Header.** The only structural division on the page, and it must outrank a card name: the label is Instrument Sans 600 at the `label` scale's large step (18–20px, `--text-lg`) with 0.08em tracking, uppercase, Ink Primary. A 1px Rule Subtle hairline sits 16px above it, and its one-line note follows on the baseline in Ink Secondary at 14px. Separation above the rule is 48px (32px on mobile) against 12px below the label, so the header groups with its own cards rather than floating between two sections. Shelves are hand-written, three of them, three plugins each so every shelf is one complete row at desktop width — ordered by the author's judgment, never generated from category metadata.
 
-**Plugin Card.** The signature component. A 12px plate on Paper White with a Rule Subtle hairline, `--shadow-card`, `overflow: hidden`, and a column flex layout. Five bands, top to bottom: a 16:9 screenshot plate on Plate Gray with a bottom hairline; a plate caption carrying only the facts the recipe listing states (refresh · setup); a body with 28px icon, 600-weight name and a two-line clamped summary at 15px; a metadata row pinned to the bottom (`margin-top: auto`) above a hairline, with 14px stat icons; then the action row. Hover is gated by `@media (hover: hover)` and lifts 3px over 200ms while swelling the screenshot 3%; active returns to 0 in 80ms. Cards are visible by default — the entrance animation is additive, so a skipped observer (jump-scroll, capture, print) can never leave a card invisible.
+**Plugin Card.** The signature component. A 12px plate on Paper White with a Rule Subtle hairline, `--shadow-card`, `overflow: hidden`, and a column flex layout. Five bands, top to bottom: a 5:3 screenshot plate on Plate Gray with a bottom hairline, itself an install link; a plate caption carrying only the facts the recipe listing states (refresh · setup); a body with 28px icon, 600-weight name and a two-line clamped summary at 15px; a metadata row pinned to the bottom (`margin-top: auto`) above a hairline, with 14px stat icons; then the action row. The plate and the plugin name are both links to the install destination — the plate carries `tabindex="-1"` and `aria-hidden="true"` so it is a mouse affordance only and assistive tech hears the name link and the Install pill instead of three links to one place. Hover is gated by `@media (hover: hover)` and lifts 3px over 200ms while swelling the screenshot 3%; active returns to 0 in 80ms. Cards are visible by default — the entrance animation is additive, so a skipped observer (jump-scroll, capture, print) can never leave a card invisible.
 
 **Plate Caption.** A 0.75rem line in Ink Secondary under the plate, separated by a hairline, holding two transcribed facts: refresh cadence and setup burden. It exists to make the card speak the medium — an e-ink owner scans this before the description. Values are curated in `data/recipe-notes.json`, never derived or guessed; a recipe without curated facts shows no caption rather than an invented one.
 
@@ -243,7 +243,7 @@ Screenshots are clipped to a fixed **16:9** plate (`aspect-ratio: 16/9`) with `o
 
 **Quiet Action.** GitHub and Docs: text-only pills, Ink Secondary at 600 weight, 44px tall, that darken to Ink Primary over a Press Ink Wash on hover. They must never compete with the Install pill — no fill, no arrow, no accent colour.
 
-**Fallback Plate.** Shown when a screenshot fails to load. A ruled inset frame (8px in from the plate edge, Rule Emphasis hairline, 4px radius) on the Plate Gray mat, holding the 40px plugin icon above the plugin name in 600-weight sans. It replaces a silent blank rectangle with something that reads as deliberate, and the image itself is hidden by a delegated error listener rather than an inline handler.
+**Fallback Plate.** Shown when a screenshot fails to load. A ruled inset frame (8px in from the plate edge, Rule Emphasis hairline, 4px radius) on the Plate Gray mat, holding the 40px plugin icon, the plugin name in 600-weight sans, and a `Preview unavailable` line so a dead screenshot URL reads as a known state rather than a breakage. It replaces a silent blank rectangle with something that reads as deliberate, and the image itself is hidden by a delegated error listener rather than an inline handler.
 
 **Footer.** A top hairline, 32px padding, and a space-between row in Ink Tertiary that stacks and centres below 640px. The TRMNL link keeps coral; all other footer links are Ink Secondary at weight 500 and hover to Press Ink.
 
@@ -254,13 +254,13 @@ Screenshots are clipped to a fixed **16:9** plate (`aspect-ratio: 16/9`) with `o
 ### Do:
 - **Do** declare colour as OKLCH tokens in both theme blocks and reference them as `var(--token)`. Hex is permitted only for `--trmnl-brand: #F8654B`.
 - **Do** keep every interactive target at a 44px minimum height; the system has no smaller controls.
-- **Do** give every plate a designed failure state, so a dead screenshot URL can never render as a blank rectangle.
+- **Do** give every plate a designed failure state that names itself (`Preview unavailable`), and log the failed URL to the console, so a dead screenshot can neither look blank nor go unnoticed.
 - **Do** keep shelves and plate captions hand-written. Curated judgment is the point; a generated taxonomy is not a shelf.
 - **Do** paint real values and animate only opacity. A number that counts up from zero is a wrong number for as long as it runs.
 - **Do** draw focus as `outline: 2px solid var(--accent)` with `outline-offset: 2px` on every focusable element.
 - **Do** gate hover lift and scale behind `@media (hover: hover)`, and silence entrance, shimmer, spin, and scale under `prefers-reduced-motion: reduce`.
 - **Do** separate surfaces with a 1px rule token first, and reach for a shadow only when a card needs to detach from the ground.
-- **Do** keep the 16:9 screenshot plate and `object-fit: cover` so uneven plugin art cannot break the grid.
+- **Do** keep the 5:3 screenshot plate and `object-fit: contain` so the device panel is never cropped.
 
 ### Don't:
 - **Don't** introduce a third chromatic hue, a gradient as decoration, or a coloured glow. The One Press Rule governs.

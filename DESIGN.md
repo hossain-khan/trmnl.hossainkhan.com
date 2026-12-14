@@ -142,7 +142,7 @@ Don't:
 Do:
 - Do declare colour as OKLCH tokens in both theme blocks and reference them as `var(--token)`.
 - Do keep every interactive target at a 44px minimum height; the system has no smaller controls.
-- Do give every plate a designed failure state, so a dead screenshot URL can never render as a blank rectangle.
+- Do give every plate a designed failure state that names itself (`Preview unavailable`), and log the failed URL to the console, so a dead screenshot can neither look blank nor go unnoticed.
 - Do keep shelves and plate captions hand-written.
 - Do paint real values and animate only opacity.
 - (+4 more)
