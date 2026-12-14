@@ -42,6 +42,12 @@ typography:
     fontWeight: 500
     lineHeight: 1.5
     letterSpacing: "0.05em"
+  section:
+    fontFamily: "Instrument Sans, system-ui, -apple-system, sans-serif"
+    fontSize: "clamp(1.125rem, 1rem + 0.5vw, 1.25rem)"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "0.08em"
   caption:
     fontFamily: "Instrument Sans, system-ui, -apple-system, sans-serif"
     fontSize: "clamp(0.7rem, 0.65rem + 0.25vw, 0.75rem)"
@@ -70,8 +76,8 @@ components:
     backgroundColor: "oklch(98% 0.005 70)"
   shelf-label:
     textColor: "{colors.ink-primary}"
-    typography: "{typography.label}"
-    padding: "0.5rem 0"
+    typography: "{typography.section}"
+    padding: "1rem 0 0.25rem"
   plate-caption:
     textColor: "{colors.ink-secondary}"
     typography: "{typography.caption}"
@@ -171,7 +177,8 @@ The scale is a perfect fourth (1.333) built from `clamp()` pairs, so every step 
 - **Stat** (DM Serif Display 400, clamp(1.5rem → 2rem), line-height 1.15): aggregate numerals in the hero and nothing else.
 - **Title** (Instrument Sans 600, clamp(0.938rem → 1rem), line-height 1.3): plugin names inside cards.
 - **Body** (Instrument Sans 400, clamp(0.938rem → 1rem), line-height 1.6): base copy; hero subtitle steps up one size to the large clamp and holds a 52ch measure.
-- **Label** (Instrument Sans 500, clamp(0.8rem → 0.875rem), 0.05em tracking, uppercase): eyebrow, filter pills, stat labels.
+- **Label** (Instrument Sans 500, clamp(0.8rem → 0.875rem), 0.05em tracking, uppercase): eyebrow and stat labels.
+- **Section** (Instrument Sans 600, clamp(1.125rem → 1.25rem), 0.08em tracking, uppercase): shelf labels only — the one sans element permitted above 16px, so a section outranks the card names beneath it.
 - **Caption** (Instrument Sans 500, clamp(0.7rem → 0.75rem)): card metadata, dates, plate captions, and card actions at 0.04em tracking.
 
 The hero subtitle stays under 52ch; card descriptions clamp at three lines. No other element sets its own measure.
@@ -186,7 +193,7 @@ A single centred column capped at **1120px** (`--max-width`), with content paddi
 
 The plugin grid is `repeat(auto-fill, minmax(320px, 1fr))` with a 24px gap, so the site reflows to 1, 2, or 3 columns by available width rather than by fixed breakpoints; below 640px the minimum collapses to 100% for one column.
 
-Vertical rhythm follows one page order: hero (32px top, 16px bottom, tightening to 24/12 on mobile) → shelf header (8px block padding, 12px below, ruled above) → grid → footer (32px, top hairline). The hero is deliberately shallow so the first Install lands inside the initial viewport: measured 624px on a 1440×900 screen and 663px at 390×844.
+Vertical rhythm follows one page order: hero (32px top, 16px bottom, tightening to 24/12 on mobile) → shelf header (48px above the rule, 16px rule to label, 12px label to grid; 32/12/12 on mobile) → grid → footer (32px, top hairline). The hero is deliberately shallow so the first Install lands inside the initial viewport: measured 630px on a 1440×900 screen and 663px at 390×844.
 
 Spacing uses a 4pt ladder from 4px to 96px. Section seams are always 24px multiples; nothing sets a padding value outside the ladder.
 
@@ -226,7 +233,7 @@ Screenshots are clipped to a fixed **16:9** plate (`aspect-ratio: 16/9`) with `o
 
 **Hero.** Left-aligned, not centred: an uppercase 0.05em eyebrow in Ink Tertiary, the Display title with the word "TRMNL" set in coral, then one baseline row holding the subtitle in Ink Secondary on the left and the three stats on the right. Stats pair a serif numeral with an Instrument Sans label on the baseline, separated by 24px. The row wraps to two lines under 640px. Total hero height stays near 190px so the first Install is visible without scrolling.
 
-**Shelf Header.** The only structural division on the page. A 1px Rule Subtle hairline above, then a baseline row: the shelf label (Instrument Sans 600, 0.06em tracking, uppercase, Ink Primary) followed inline by its one-line note in Ink Secondary. Shelves are hand-written, three to four of them, ordered by the author's judgment — never generated from category metadata.
+**Shelf Header.** The only structural division on the page, and it must outrank a card name: the label is Instrument Sans 600 at the `label` scale's large step (18–20px, `--text-lg`) with 0.08em tracking, uppercase, Ink Primary. A 1px Rule Subtle hairline sits 16px above it, and its one-line note follows on the baseline in Ink Secondary at 14px. Separation above the rule is 48px (32px on mobile) against 12px below the label, so the header groups with its own cards rather than floating between two sections. Shelves are hand-written, three to four of them, ordered by the author's judgment — never generated from category metadata.
 
 **Plugin Card.** The signature component. A 12px plate on Paper White with a Rule Subtle hairline, `--shadow-card`, `overflow: hidden`, and a column flex layout. Five bands, top to bottom: a 16:9 screenshot plate on Plate Gray with a bottom hairline; a plate caption carrying only the facts the recipe listing states (refresh · setup); a body with 28px icon, 600-weight name and a two-line clamped summary at 15px; a metadata row pinned to the bottom (`margin-top: auto`) above a hairline, with 14px stat icons; then the action row. Hover is gated by `@media (hover: hover)` and lifts 3px over 200ms while swelling the screenshot 3%; active returns to 0 in 80ms. Cards are visible by default — the entrance animation is additive, so a skipped observer (jump-scroll, capture, print) can never leave a card invisible.
 

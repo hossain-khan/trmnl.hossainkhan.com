@@ -42,6 +42,12 @@ typography:
     fontWeight: 500
     lineHeight: 1.5
     letterSpacing: "0.05em"
+  section:
+    fontFamily: "Instrument Sans, system-ui, -apple-system, sans-serif"
+    fontSize: "clamp(1.125rem, 1rem + 0.5vw, 1.25rem)"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "0.08em"
   caption:
     fontFamily: "Instrument Sans, system-ui, -apple-system, sans-serif"
     fontSize: "clamp(0.7rem, 0.65rem + 0.25vw, 0.75rem)"
@@ -70,8 +76,8 @@ components:
     backgroundColor: "oklch(98% 0.005 70)"
   shelf-label:
     textColor: "{colors.ink-primary}"
-    typography: "{typography.label}"
-    padding: "0.5rem 0"
+    typography: "{typography.section}"
+    padding: "1rem 0 0.25rem"
   plate-caption:
     textColor: "{colors.ink-secondary}"
     typography: "{typography.caption}"
@@ -112,8 +118,8 @@ components:
 <!-- impeccable:design-map -->
 Name: TRMNL Plugins by Hossain Khan
 Colors: primary: press-ink oklch(45% 0.12 250); tertiary: trmnl-coral #F8654B; neutral: ink-primary oklch(18% 0.01 70); primary: press-ink-deep oklch(38% 0.14 250) (+2 more in the sidecar)
-Fonts: DM Serif Display (display, stat); Instrument Sans (title, body, label, caption)
-Type sizes: display clamp(2rem, 1.5rem + 2vw, 3rem), stat clamp(1.5rem, 1.25rem + 1vw, 2rem), title clamp(0.938rem, 0.875rem + 0.3vw, 1rem), body clamp(0.938rem, 0.875rem + 0.3vw, 1rem) (+2 more in the frontmatter)
+Fonts: DM Serif Display (display, stat); Instrument Sans (title, body, label, section, caption)
+Type sizes: display clamp(2rem, 1.5rem + 2vw, 3rem), stat clamp(1.5rem, 1.25rem + 1vw, 2rem), title clamp(0.938rem, 0.875rem + 0.3vw, 1rem), body clamp(0.938rem, 0.875rem + 0.3vw, 1rem) (+3 more in the frontmatter)
 Spacing: space-4 0.25rem, space-8 0.5rem, space-12 0.75rem, space-16 1rem, space-24 1.5rem, space-32 2rem, space-48 3rem, space-64 4rem, space-96 6rem
 Radius: sm 4px, lg 12px, pill 100px
 North Star: "The Print Room"
@@ -140,6 +146,6 @@ Do:
 - Do keep shelves and plate captions hand-written.
 - Do draw focus as `outline: 2px solid var(--accent)` with `outline-offset: 2px` on every focusable element.
 - (+3 more)
-Components (7): Filter Pill, Tag, Card Action Primary, Card Action Secondary, Theme Toggle, Plugin Card, Hero Stat
+Components (7): Install Pill, Quiet Action, Shelf Header, Plugin Card, Fallback Plate, Theme Toggle, Hero Stat
 Map: data/recipe-notes.json
 Full: .impeccable/design-full.md (read a section when you need its detail)
