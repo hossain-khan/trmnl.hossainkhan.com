@@ -257,6 +257,13 @@ img {
   display: flex;
   align-items: baseline;
   gap: var(--space-8);
+  animation: stat-enter var(--duration-slow) var(--ease-out-quart);
+}
+
+/* Fade only: the numbers are correct on the first painted frame. */
+@keyframes stat-enter {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 .stat__number {
@@ -667,6 +674,10 @@ img {
   }
 
   .theme-toggle.is-spinning {
+    animation: none;
+  }
+
+  .stat {
     animation: none;
   }
 
