@@ -1,19 +1,18 @@
 /* ==========================================================================
    TRMNL Plugin Portfolio — Script
-   Loads data/recipes.json, renders cards, handles filtering + theme toggle.
+   Loads data/recipes.json + data/recipe-notes.json, renders shelves and cards,
+   handles the theme toggle. No filters: shelves are hand-curated.
    ========================================================================== */
 
 (function () {
   'use strict';
 
   const DATA_URL = 'data/recipes.json';
+  const NOTES_URL = 'data/recipe-notes.json';
 
   // DOM refs
   const heroStats = document.getElementById('heroStats');
-  const filterBar = document.getElementById('filterBar');
-  const filterStatus = document.getElementById('filterStatus');
-  const pluginGrid = document.getElementById('pluginGrid');
-  const gridEmpty = document.getElementById('gridEmpty');
+  const shelvesRoot = document.getElementById('shelves');
   const themeToggle = document.getElementById('themeToggle');
 
   // ---- Theme ----
@@ -34,13 +33,15 @@
 
   themeToggle.addEventListener('click', function () {
     const current = document.documentElement.getAttribute('data-theme');
-    applyTheme(current === 'dark' ? 'light' : 'dark');    themeToggle.classList.remove('is-spinning');
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+    themeToggle.classList.remove('is-spinning');
     void themeToggle.offsetWidth; // restart animation
     themeToggle.classList.add('is-spinning');
   });
 
   themeToggle.addEventListener('animationend', function () {
-    themeToggle.classList.remove('is-spinning');  });
+    themeToggle.classList.remove('is-spinning');
+  });
 
   // Listen for system changes
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
@@ -78,18 +79,32 @@
     return String(n);
   }
 
-  /** Extract unique categories from all plugins */
-  function extractCategories(plugins) {
-    var catSet = new Set();
-    plugins.forEach(function (p) {
-      var cats = (p.author_bio && p.author_bio.category) || '';
-      cats.split(',').forEach(function (c) {
-        var trimmed = c.trim();
-        if (trimmed) catSet.add(trimmed);
-      });
-    });
-    // Sort alphabetically
-    return Array.from(catSet).sort();
+  /**
+   * Collapse to a single readable sentence, without cutting a word or a
+   * surrogate pair. Falls back to the API description when a recipe has no
+   * curated summary.
+   */
+  function toSummary(text, name) {
+    var clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!clean) return '';
+
+    // Drop a leading echo of the plugin's own name: "Kung Fu Panda Quotes brings…"
+    if (name) {
+      var escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      clean = clean.replace(new RegExp('^' + escaped + '\\s*(brings|displays|shows|is|lets you see)?\\s*', 'i'), '');
+      clean = clean.charAt(0).toUpperCase() + clean.slice(1);
+    }
+
+    // First sentence only (no lookbehind: keeps older Safari working)
+    var match = clean.match(/^[\s\S]*?[.!?](?=\s|$)/);
+    var sentence = match ? match[0] : clean;
+    var chars = Array.from(sentence);
+    if (chars.length <= 120) return sentence;
+
+    // Word-safe cut: never split a word or an emoji
+    var clipped = chars.slice(0, 120).join('');
+    var lastSpace = clipped.lastIndexOf(' ');
+    return (lastSpace > 60 ? clipped.slice(0, lastSpace) : clipped).replace(/[,;:\s]+$/, '') + '…';
   }
 
   /** Build the TRMNL recipe install URL */
@@ -100,11 +115,11 @@
   // ---- SVG icons (inline, avoids external dependencies) ----
 
   var ICONS = {
-    download: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
-    fork: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/><path d="M12 12v3"/></svg>'
+    download: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+    fork: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/><path d="M12 12v3"/></svg>'
   };
 
-  // ---- Render functions ----
+  // ---- Render ----
 
   function renderStats(plugins) {
     var totalInstalls = 0;
@@ -125,14 +140,14 @@
         el.textContent = el.getAttribute('data-target');
       });
     } else {
-      setTimeout(animateStatCounters, 320);
+      setTimeout(animateStatCounters, 200);
     }
   }
 
   function animateStatCounters() {
     heroStats.querySelectorAll('.stat__number[data-target]').forEach(function (el) {
       var target = parseInt(el.getAttribute('data-target'), 10);
-      var duration = 700;
+      var duration = 600;
       var startTime = null;
 
       function step(timestamp) {
@@ -147,63 +162,52 @@
     });
   }
 
-  function renderFilters(categories) {
-    var html = '<button class="filter-btn" aria-pressed="true" data-category="all">All</button>';
-    categories.forEach(function (cat) {
-      var label = cat.charAt(0).toUpperCase() + cat.slice(1);
-      html += '<button class="filter-btn" aria-pressed="false" data-category="' + cat + '">' + label + '</button>';
-    });
-    filterBar.innerHTML = html;
-
-    // Bind clicks
-    filterBar.querySelectorAll('.filter-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        setActiveFilter(btn.getAttribute('data-category'));
-      });
-    });
-  }
-
-  function renderCard(plugin) {
+  function renderCard(plugin, note) {
     var bio = plugin.author_bio || {};
-    // Even though css limits the description to 3 lines, we should also truncate 
-    // the text here to avoid excessively long descriptions breaking the layout 
-    var desc = stripHtml(bio.description || '').substring(0, 200);
-    var categories = (bio.category || '').split(',').map(function (c) { return c.trim(); }).filter(Boolean);
+    var n = note || {};
+    var summary = n.summary || toSummary(stripHtml(bio.description || ''), plugin.name);
     var installs = (plugin.stats && plugin.stats.installs) || 0;
     var forks = (plugin.stats && plugin.stats.forks) || 0;
 
-    var tagsHtml = categories.map(function (c) {
-      return '<button type="button" class="tag" aria-pressed="false" data-category="' + c + '">' + c.charAt(0).toUpperCase() + c.slice(1) + '</button>';
-    }).join('');
+    // Plate caption: only the facts the recipe listing actually states
+    var facts = [n.refresh, n.setup].filter(Boolean);
+    var captionHtml = facts.length
+      ? '<p class="plugin-card__caption">' + escapeHtml(facts.join(' · ')) + '</p>'
+      : '';
 
     var actionsHtml =
-      '<a class="card-link card-link--primary" href="' + recipeUrl(plugin.id) + '" target="_blank" rel="noopener noreferrer">Install</a>';
+      '<a class="card-action card-action--install" href="' + recipeUrl(plugin.id) + '" target="_blank" rel="noopener noreferrer">Install</a>';
     if (bio.github_url) {
-      actionsHtml += '<a class="card-link card-link--secondary" href="' + bio.github_url + '" target="_blank" rel="noopener noreferrer">GitHub</a>';
+      actionsHtml += '<a class="card-action card-action--quiet" href="' + bio.github_url + '" target="_blank" rel="noopener noreferrer">GitHub</a>';
     }
     if (bio.learn_more_url) {
-      actionsHtml += '<a class="card-link card-link--secondary" href="' + bio.learn_more_url + '" target="_blank" rel="noopener noreferrer">Docs</a>';
+      actionsHtml += '<a class="card-action card-action--quiet" href="' + bio.learn_more_url + '" target="_blank" rel="noopener noreferrer">Docs</a>';
     }
 
     var card = document.createElement('article');
     card.className = 'plugin-card';
-    card.setAttribute('data-categories', categories.join(','));
 
     card.innerHTML =
-      '<div class="plugin-card__screenshot">' +
+      '<div class="plugin-card__plate">' +
         (plugin.screenshot_url
-          ? '<img src="' + escapeHtml(plugin.screenshot_url) + '" alt="Screenshot of ' + escapeHtml(plugin.name) + ' plugin" loading="lazy" onerror="this.style.display=\'none\'">'
+          ? '<img class="plugin-card__screenshot" src="' + escapeHtml(plugin.screenshot_url) + '" alt="Screenshot of ' + escapeHtml(plugin.name) + ' plugin" loading="lazy" decoding="async">'
           : '') +
+        '<div class="plugin-card__fallback" hidden>' +
+          (plugin.icon_url
+            ? '<img class="plugin-card__fallback-icon" src="' + escapeHtml(plugin.icon_url) + '" alt="" loading="lazy">'
+            : '') +
+          '<span class="plugin-card__fallback-name">' + escapeHtml(plugin.name) + '</span>' +
+        '</div>' +
       '</div>' +
+      captionHtml +
       '<div class="plugin-card__body">' +
         '<div class="plugin-card__header">' +
           (plugin.icon_url
-            ? '<img class="plugin-card__icon" src="' + escapeHtml(plugin.icon_url) + '" alt="" width="28" height="28" loading="lazy" onerror="this.style.display=\'none\'">'
+            ? '<img class="plugin-card__icon" src="' + escapeHtml(plugin.icon_url) + '" alt="" width="28" height="28" loading="lazy">'
             : '') +
           '<h2 class="plugin-card__name">' + escapeHtml(plugin.name) + '</h2>' +
         '</div>' +
-        '<p class="plugin-card__desc">' + escapeHtml(desc) + '</p>' +
-        '<div class="plugin-card__tags">' + tagsHtml + '</div>' +
+        (summary ? '<p class="plugin-card__desc">' + escapeHtml(summary) + '</p>' : '') +
         '<div class="plugin-card__meta">' +
           (installs > 0
             ? '<span class="plugin-card__stat" title="Installs">' + ICONS.download + ' <span class="sr-only">Installs: </span>' + formatCount(installs) + '</span>'
@@ -218,11 +222,11 @@
   }
 
   function renderSkeleton() {
-    var html = '';
+    var html = '<div class="shelf"><div class="plugin-grid">';
     for (var i = 0; i < 6; i++) {
       html +=
         '<div class="plugin-card plugin-card--skeleton" aria-hidden="true">' +
-          '<div class="plugin-card__screenshot"></div>' +
+          '<div class="plugin-card__plate"></div>' +
           '<div class="plugin-card__body">' +
             '<div class="plugin-card__header">' +
               '<div class="skeleton-shimmer skeleton-shimmer--icon"></div>' +
@@ -230,87 +234,99 @@
             '</div>' +
             '<div class="skeleton-shimmer skeleton-shimmer--text"></div>' +
             '<div class="skeleton-shimmer skeleton-shimmer--text-md"></div>' +
-            '<div class="skeleton-shimmer skeleton-shimmer--text-sm"></div>' +
           '</div>' +
           '<div class="plugin-card__actions">' +
             '<div class="skeleton-shimmer skeleton-shimmer--action"></div>' +
           '</div>' +
         '</div>';
     }
-    pluginGrid.innerHTML = html;
+    html += '</div></div>';
+    shelvesRoot.innerHTML = html;
   }
 
-  function renderGrid(plugins) {
-    pluginGrid.innerHTML = '';
-    plugins.forEach(function (p, i) {
-      var card = renderCard(p);
-      card.style.animationDelay = (i * 60) + 'ms';
-      pluginGrid.appendChild(card);
+  /**
+   * Group plugins into the curated shelves. Anything the shelves do not name
+   * (a brand-new recipe, before its notes are written) lands in a trailing
+   * "More" shelf so it is never silently dropped.
+   */
+  function buildShelves(plugins, curated) {
+    var byId = {};
+    plugins.forEach(function (p) { byId[String(p.id)] = p; });
+
+    var used = {};
+    var shelves = [];
+
+    (curated.shelves || []).forEach(function (shelf) {
+      var items = (shelf.ids || [])
+        .map(function (id) { return byId[String(id)]; })
+        .filter(Boolean)
+        .sort(function (a, b) {
+          return ((b.stats && b.stats.installs) || 0) - ((a.stats && a.stats.installs) || 0);
+        });
+      if (!items.length) return;
+      items.forEach(function (p) { used[String(p.id)] = true; });
+      shelves.push({ label: shelf.label, note: shelf.note, items: items });
+    });
+
+    var rest = plugins.filter(function (p) { return !used[String(p.id)]; });
+    if (rest.length) {
+      shelves.push({ label: 'More recipes', note: 'Newly published, not yet shelved.', items: rest });
+    }
+
+    return shelves;
+  }
+
+  function renderShelves(shelves, curated) {
+    shelvesRoot.innerHTML = '';
+
+    shelves.forEach(function (shelf) {
+      var section = document.createElement('section');
+      section.className = 'shelf';
+
+      var head = document.createElement('div');
+      head.className = 'shelf__head';
+      head.innerHTML =
+        '<h2 class="shelf__label">' + escapeHtml(shelf.label) + '</h2>' +
+        (shelf.note ? '<p class="shelf__note">' + escapeHtml(shelf.note) + '</p>' : '');
+      section.appendChild(head);
+
+      var grid = document.createElement('div');
+      grid.className = 'plugin-grid';
+      shelf.items.forEach(function (plugin) {
+        grid.appendChild(renderCard(plugin, curated.notes && curated.notes[String(plugin.id)]));
+      });
+      section.appendChild(grid);
+
+      shelvesRoot.appendChild(section);
     });
 
     observeCards();
   }
 
-  // Delegate tag clicks to filter (bound once, not per render)
-  pluginGrid.addEventListener('click', function (e) {
-    var tag = e.target.closest('.tag[data-category]');
-    if (tag) setActiveFilter(tag.getAttribute('data-category'));
-  });
+  // ---- Broken images become a designed plate, never a blank rectangle ----
+  // Delegated so no inline handlers are needed (CSP-friendly).
 
-  // Empty state reset button
-  document.getElementById('gridEmptyReset').addEventListener('click', function () {
-    setActiveFilter('all');
-  });
-
-  // ---- Filtering ----
-
-  var currentFilter = 'all';
-
-  function setActiveFilter(category) {
-    currentFilter = category;
-
-    // Update button states
-    filterBar.querySelectorAll('.filter-btn').forEach(function (btn) {
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-category') === category ? 'true' : 'false');
-    });
-
-    // Filter cards
-    var cards = pluginGrid.querySelectorAll('.plugin-card');
-    var visibleCount = 0;
-
-    cards.forEach(function (card) {
-      var cardCats = card.getAttribute('data-categories').split(',');
-      var show = category === 'all' || cardCats.indexOf(category) !== -1;
-      card.style.display = show ? '' : 'none';
-      if (show) visibleCount++;
-    });
-
-    gridEmpty.hidden = visibleCount > 0;
-
-    // Announce result count to screen readers
-    var total = cards.length;
-    filterStatus.textContent = category === 'all'
-      ? 'Showing all ' + total + ' plugins'
-      : 'Showing ' + visibleCount + ' of ' + total + ' plugins';
-
-    // Highlight matching tags in cards and sync aria-pressed
-    pluginGrid.querySelectorAll('.tag').forEach(function (tag) {
-      var isActive = tag.getAttribute('data-category') === category;
-      tag.classList.toggle('is-active', isActive);
-      tag.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-    });
-  }
+  shelvesRoot.addEventListener('error', function (event) {
+    var img = event.target;
+    if (!img || img.tagName !== 'IMG') return;
+    var plate = img.closest('.plugin-card__plate');
+    if (!plate) return;
+    var fallback = plate.querySelector('.plugin-card__fallback');
+    if (fallback) {
+      fallback.hidden = false;
+      img.hidden = true;
+    } else {
+      img.hidden = true;
+    }
+  }, true);
 
   // ---- Intersection Observer for entrance animations ----
+  // Cards are visible by default; the observer only adds the entrance.
 
   function observeCards() {
-    if (!('IntersectionObserver' in window)) {
-      // Fallback: show all immediately
-      pluginGrid.querySelectorAll('.plugin-card').forEach(function (card) {
-        card.classList.add('is-visible');
-      });
-      return;
-    }
+    var cards = shelvesRoot.querySelectorAll('.plugin-card');
+
+    if (!('IntersectionObserver' in window)) return;
 
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -321,9 +337,7 @@
       });
     }, { threshold: 0.1 });
 
-    pluginGrid.querySelectorAll('.plugin-card').forEach(function (card) {
-      observer.observe(card);
-    });
+    cards.forEach(function (card) { observer.observe(card); });
   }
 
   // ---- Service Worker (image cache) ----
@@ -333,41 +347,47 @@
   }
 
   // ---- Console easter egg ----
+
   console.log(
     '%c\u2B1B TRMNL Plugins',
     'font-size: 14px; font-weight: bold; color: #F8654B;'
   );
   console.log(
     '%cPure HTML, CSS & JS \u2014 no frameworks.\nhttps://github.com/hossain-khan/trmnl.hossainkhan.com',
-    'font-size: 11px; color: #888;'
+    'font-size: 11px; color: #75716d;'
   );
 
   // ---- Init ----
 
   renderSkeleton();
 
-  fetch(DATA_URL)
-    .then(function (res) {
+  Promise.all([
+    fetch(DATA_URL).then(function (res) {
       if (!res.ok) throw new Error('Failed to load plugin data');
       return res.json();
-    })
-    .then(function (json) {
-      var plugins = json.data || [];
+    }),
+    // Curated notes are optional: the page must still render without them.
+    fetch(NOTES_URL)
+      .then(function (res) { return res.ok ? res.json() : { shelves: [], notes: {} }; })
+      .catch(function () { return { shelves: [], notes: {} }; })
+  ])
+    .then(function (results) {
+      var plugins = (results[0] && results[0].data) || [];
+      var curated = results[1] || { shelves: [], notes: {} };
 
-      // Sort by published date (newest first)
       plugins.sort(function (a, b) {
         return new Date(b.published_at) - new Date(a.published_at);
       });
 
       renderStats(plugins);
-      renderFilters(extractCategories(plugins));
-      renderGrid(plugins);
+      renderShelves(buildShelves(plugins, curated), curated);
     })
     .catch(function (err) {
       console.error('Error loading plugins:', err);
-      pluginGrid.innerHTML = '';
-      gridEmpty.hidden = false;
-      gridEmpty.innerHTML = 'Unable to load plugins. Try refreshing the page, or visit <a href="https://github.com/hossain-khan" target="_blank" rel="noopener noreferrer">GitHub</a> to browse the source directly.';
+      shelvesRoot.innerHTML =
+        '<p class="shelves-empty">Unable to load plugins right now. ' +
+        'Try refreshing the page, or browse the source on ' +
+        '<a href="https://github.com/hossain-khan" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>';
     });
 
 })();

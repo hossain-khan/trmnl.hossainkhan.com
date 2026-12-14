@@ -1,0 +1,82 @@
+{
+  "_comment": "Hand-curated presentation data. The TRMNL API exposes no structured refresh/setup fields, so these values are transcribed from each recipe listing's own prose \u2014 never invented. data/recipes.json is regenerated weekly by sync-recipes.yml; this file is not, so curated content survives the sync. Card text falls back to the API description when a recipe has no entry here.",
+  "shelves": [
+    {
+      "id": "at-a-glance",
+      "label": "At a glance",
+      "note": "Times, routes and bins \u2014 the things you check without thinking.",
+      "ids": [
+        "261373",
+        "246906",
+        "226758",
+        "178528"
+      ]
+    },
+    {
+      "id": "on-the-wall",
+      "label": "On the wall",
+      "note": "Photo plates for a display that sits in a room, not a window.",
+      "ids": [
+        "227153",
+        "230712"
+      ]
+    },
+    {
+      "id": "for-fun",
+      "label": "For fun",
+      "note": "Quotes and small discoveries for days that need one.",
+      "ids": [
+        "226166",
+        "240176",
+        "224761"
+      ]
+    }
+  ],
+  "notes": {
+    "227153": {
+      "summary": "Random photos from a Google Photos shared album, with no Google sign-in.",
+      "refresh": "hourly",
+      "setup": "shared album"
+    },
+    "226166": {
+      "summary": "A new periodic-table element each day, with its atomic data.",
+      "refresh": "daily",
+      "setup": "no setup"
+    },
+    "261373": {
+      "summary": "An oversized calendar marking NOW, NEXT and LATER, readable across a room.",
+      "refresh": "15 min",
+      "setup": "Google Calendar"
+    },
+    "230712": {
+      "summary": "One fullscreen photo, no captions or metadata, filling the whole panel.",
+      "refresh": "hourly",
+      "setup": "shared album"
+    },
+    "246906": {
+      "summary": "Salah times for your location, with a Hijri calendar and 12/24-hour clock.",
+      "refresh": "daily",
+      "setup": "location"
+    },
+    "240176": {
+      "summary": "Quotes from all four films, drawn from eight themed collections.",
+      "refresh": "daily",
+      "setup": "theme"
+    },
+    "178528": {
+      "summary": "Your next garbage, recycling and yard-waste pickups, with a countdown.",
+      "refresh": "live",
+      "setup": "Place ID"
+    },
+    "224761": {
+      "summary": "Noir dialogue from all three games, set in Courier New.",
+      "refresh": "daily",
+      "setup": "no setup"
+    },
+    "226758": {
+      "summary": "Live GO Rail departures for your station, both directions.",
+      "refresh": "live",
+      "setup": "station"
+    }
+  }
+}
