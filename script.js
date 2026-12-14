@@ -153,8 +153,10 @@
       ? '<p class="plugin-card__caption">' + escapeHtml(facts.join(' · ')) + '</p>'
       : '';
 
+    var installUrl = recipeUrl(plugin.id);
+
     var actionsHtml =
-      '<a class="card-action card-action--install" href="' + recipeUrl(plugin.id) + '" target="_blank" rel="noopener noreferrer">Install</a>';
+      '<a class="card-action card-action--install" href="' + installUrl + '" target="_blank" rel="noopener noreferrer">Install</a>';
     if (bio.github_url) {
       actionsHtml += '<a class="card-action card-action--quiet" href="' + bio.github_url + '" target="_blank" rel="noopener noreferrer">GitHub</a>';
     }
@@ -166,24 +168,32 @@
     card.className = 'plugin-card';
 
     card.innerHTML =
-      '<div class="plugin-card__plate">' +
+      // The plate is the largest object on the card, so it is the install
+      // target. Marked aria-hidden + tabindex="-1": it is a mouse affordance
+      // only, so assistive tech hears the name link and the Install pill
+      // instead of three links to one destination. The hover lift is now
+      // truthful.
+      '<a class="plugin-card__plate" href="' + installUrl + '" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">' +
         (plugin.screenshot_url
-          ? '<img class="plugin-card__screenshot" src="' + escapeHtml(plugin.screenshot_url) + '" alt="Screenshot of ' + escapeHtml(plugin.name) + ' plugin" loading="lazy" decoding="async">'
+          ? '<img class="plugin-card__screenshot" src="' + escapeHtml(plugin.screenshot_url) + '" alt="" loading="lazy" decoding="async">'
           : '') +
         '<div class="plugin-card__fallback" hidden>' +
           (plugin.icon_url
             ? '<img class="plugin-card__fallback-icon" src="' + escapeHtml(plugin.icon_url) + '" alt="" loading="lazy">'
             : '') +
           '<span class="plugin-card__fallback-name">' + escapeHtml(plugin.name) + '</span>' +
+          '<span class="plugin-card__fallback-note">Preview unavailable</span>' +
         '</div>' +
-      '</div>' +
+      '</a>' +
       captionHtml +
       '<div class="plugin-card__body">' +
         '<div class="plugin-card__header">' +
           (plugin.icon_url
             ? '<img class="plugin-card__icon" src="' + escapeHtml(plugin.icon_url) + '" alt="" width="28" height="28" loading="lazy">'
             : '') +
-          '<h2 class="plugin-card__name">' + escapeHtml(plugin.name) + '</h2>' +
+          '<h2 class="plugin-card__name">' +
+            '<a class="plugin-card__name-link" href="' + installUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(plugin.name) + '</a>' +
+          '</h2>' +
         '</div>' +
         (summary ? '<p class="plugin-card__desc">' + escapeHtml(summary) + '</p>' : '') +
         '<div class="plugin-card__meta">' +
@@ -296,6 +306,8 @@
     } else {
       img.hidden = true;
     }
+    // Say it out loud: a silently absorbed 403 can persist for weeks.
+    console.warn('[trmnl] screenshot failed to load:', img.getAttribute('src'));
   }, true);
 
   // ---- Intersection Observer for entrance animations ----
