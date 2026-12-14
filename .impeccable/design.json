@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T20:44:52Z",
+  "title": "Design System: TRMNL Plugins by Hossain Khan",
+  "extensions": {
+    "colorMeta": {
+      "press-ink": {
+        "role": "primary",
+        "displayName": "Press Ink",
+        "canonical": "oklch(45% 0.12 250)",
+        "darkValue": "oklch(70% 0.12 250)",
+        "tonalRamp": [
+          "oklch(15% 0.06 250)",
+          "oklch(25% 0.10 250)",
+          "oklch(35% 0.13 250)",
+          "oklch(45% 0.12 250)",
+          "oklch(55% 0.11 250)",
+          "oklch(65% 0.09 250)",
+          "oklch(80% 0.06 250)",
+          "oklch(95% 0.03 250)"
+        ]
+      },
+      "press-ink-deep": {
+        "role": "primary",
+        "displayName": "Press Ink Deep",
+        "canonical": "oklch(38% 0.14 250)",
+        "darkValue": "oklch(78% 0.14 250)",
+        "tonalRamp": [
+          "oklch(15% 0.07 250)",
+          "oklch(25% 0.12 250)",
+          "oklch(32% 0.14 250)",
+          "oklch(38% 0.14 250)",
+          "oklch(50% 0.13 250)",
+          "oklch(62% 0.11 250)",
+          "oklch(78% 0.08 250)",
+          "oklch(94% 0.04 250)"
+        ]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Ink Primary",
+        "canonical": "oklch(18% 0.01 70)",
+        "darkValue": "oklch(92% 0.005 70)",
+        "tonalRamp": [
+          "oklch(15% 0.015 70)",
+          "oklch(25% 0.012 70)",
+          "oklch(35% 0.01 70)",
+          "oklch(45% 0.01 70)",
+          "oklch(55% 0.008 70)",
+          "oklch(68% 0.006 70)",
+          "oklch(82% 0.005 70)",
+          "oklch(95% 0.005 70)"
+        ]
+      },
+      "ink-tertiary": {
+        "role": "neutral",
+        "displayName": "Ink Tertiary",
+        "canonical": "oklch(55% 0.008 70)",
+        "darkValue": "oklch(55% 0.005 70)",
+        "tonalRamp": [
+          "oklch(15% 0.015 70)",
+          "oklch(25% 0.012 70)",
+          "oklch(38% 0.01 70)",
+          "oklch(48% 0.009 70)",
+          "oklch(55% 0.008 70)",
+          "oklch(68% 0.006 70)",
+          "oklch(82% 0.005 70)",
+          "oklch(95% 0.005 70)"
+        ]
+      },
+      "rag-paper": {
+        "role": "neutral",
+        "displayName": "Warm Rag Paper",
+        "canonical": "oklch(97.5% 0.005 70)",
+        "darkValue": "oklch(14% 0.01 250)",
+        "tonalRamp": [
+          "oklch(15% 0.012 70)",
+          "oklch(28% 0.01 70)",
+          "oklch(42% 0.008 70)",
+          "oklch(56% 0.007 70)",
+          "oklch(70% 0.006 70)",
+          "oklch(82% 0.005 70)",
+          "oklch(91% 0.005 70)",
+          "oklch(97.5% 0.005 70)"
+        ]
+      },
+      "trmnl-coral": {
+        "role": "tertiary",
+        "displayName": "TRMNL Coral",
+        "canonical": "#F8654B",
+        "darkValue": "#F8654B",
+        "tonalRamp": [
+          "oklch(18% 0.09 30)",
+          "oklch(30% 0.13 30)",
+          "oklch(42% 0.16 30)",
+          "oklch(55% 0.18 30)",
+          "oklch(64% 0.19 30)",
+          "oklch(72% 0.19 32)",
+          "oklch(85% 0.10 32)",
+          "oklch(95% 0.04 32)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero <h1> only. DM Serif Display at weight 400."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Aggregate install and fork numerals in the hero."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Plugin names inside cards, Instrument Sans 600."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base copy and card descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase eyebrow and filter pill text, 0.05em tracking."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Card metadata, dates, chips, and card actions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 3px oklch(0% 0 0 / 0.04), 0 1px 2px oklch(0% 0 0 / 0.06)",
+        "purpose": "Resting state of every plugin card in light mode."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 4px 12px oklch(0% 0 0 / 0.08), 0 2px 4px oklch(0% 0 0 / 0.04)",
+        "purpose": "Card hover only, paired with a 3px rise."
+      },
+      {
+        "name": "card-dark",
+        "value": "0 1px 3px oklch(0% 0 0 / 0.2), 0 1px 2px oklch(0% 0 0 / 0.15)",
+        "purpose": "Resting card shadow in dark mode."
+      },
+      {
+        "name": "card-hover-dark",
+        "value": "0 4px 12px oklch(0% 0 0 / 0.3), 0 2px 4px oklch(0% 0 0 / 0.15)",
+        "purpose": "Card hover shadow in dark mode."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-quart",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Default easing for state changes: hover, background, transform."
+      },
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entrance animations: hero stagger, card rise, toggle spin."
+      },
+      {
+        "name": "duration-fast",
+        "value": "120ms",
+        "purpose": "Colour and link state changes."
+      },
+      {
+        "name": "duration-normal",
+        "value": "200ms",
+        "purpose": "Hover lift, toggle scale and border changes."
+      },
+      {
+        "name": "duration-slow",
+        "value": "400ms",
+        "purpose": "Theme cross-fade of background and border colour."
+      },
+      {
+        "name": "hero-enter",
+        "value": "600ms ease-out-expo, 80ms stagger per step, translateY(12px) to 0",
+        "purpose": "Hero eyebrow, title, subtitle, then stats enter in order."
+      },
+      {
+        "name": "card-enter",
+        "value": "500ms ease-out-expo, translateY(16px) to 0",
+        "purpose": "Plugin cards rise in once marked visible."
+      },
+      {
+        "name": "skeleton-shimmer",
+        "value": "1.5s ease-in-out infinite, background-position 200% to -200%",
+        "purpose": "Loading placeholders; never animates position."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "640px",
+        "note": "Single-column grid, horizontal scrolling filter row, stacked footer."
+      },
+      {
+        "name": "grid-min",
+        "value": "320px",
+        "note": "Auto-fill column minimum; drives 1 to 3 columns without fixed breakpoints."
+      },
+      {
+        "name": "max-width",
+        "value": "1120px",
+        "note": "Single centred shelf."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Filter Pill",
+      "kind": "chip",
+      "refersTo": "filter-pill",
+      "description": "Category filter in the sticky bar; aria-pressed inverts it to a filled ink pill.",
+      "html": "<div class=\"ds-filter-row\"><button class=\"ds-filter-pill\" aria-pressed=\"true\" type=\"button\">All</button><button class=\"ds-filter-pill\" aria-pressed=\"false\" type=\"button\">Life</button><button class=\"ds-filter-pill\" aria-pressed=\"false\" type=\"button\">Images</button></div>",
+      "css": ".ds-filter-row { display: flex; flex-wrap: wrap; gap: var(--space-8, 0.5rem); } .ds-filter-pill { font-family: var(--font-body, 'Instrument Sans', system-ui, sans-serif); font-size: var(--text-sm, 0.875rem); font-weight: 500; display: inline-flex; align-items: center; min-height: 44px; padding: var(--space-4, 0.25rem) var(--space-12, 0.75rem); border: 1px solid var(--border-subtle, oklch(88% 0.005 70)); border-radius: 100px; background: transparent; color: var(--text-secondary, oklch(38% 0.01 70)); white-space: nowrap; cursor: pointer; transition: background 120ms, border-color 120ms, color 120ms; } .ds-filter-pill:hover { border-color: var(--border-emphasis, oklch(78% 0.008 70)); color: var(--text-primary, oklch(18% 0.01 70)); } .ds-filter-pill:focus-visible { outline: 2px solid var(--accent, oklch(45% 0.12 250)); outline-offset: 2px; } .ds-filter-pill[aria-pressed=\"true\"] { background: var(--text-primary, oklch(18% 0.01 70)); color: var(--bg-primary, oklch(97.5% 0.005 70)); border-color: var(--text-primary, oklch(18% 0.01 70)); }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Category chip inside a card body; doubles as a filter shortcut.",
+      "html": "<div class=\"ds-tag-row\"><button class=\"ds-tag\" type=\"button\">life</button><button class=\"ds-tag ds-tag--active\" type=\"button\">personal</button></div>",
+      "css": ".ds-tag-row { display: flex; flex-wrap: wrap; gap: var(--space-4, 0.25rem); } .ds-tag { font-family: var(--font-body, 'Instrument Sans', system-ui, sans-serif); font-size: var(--text-xs, 0.75rem); font-weight: 500; display: inline-flex; align-items: center; min-height: 32px; padding: var(--space-4, 0.25rem) var(--space-8, 0.5rem); border: none; border-radius: 100px; background: var(--tag-bg, oklch(93% 0.01 70)); color: var(--tag-text, oklch(40% 0.01 70)); cursor: pointer; transition: background 120ms, color 120ms; } .ds-tag:hover { background: var(--border-subtle, oklch(88% 0.005 70)); color: var(--text-primary, oklch(18% 0.01 70)); } .ds-tag:focus-visible { outline: 2px solid var(--accent, oklch(45% 0.12 250)); outline-offset: 2px; } .ds-tag--active { background: var(--accent-subtle, oklch(92% 0.03 250)); color: var(--accent, oklch(45% 0.12 250)); }"
+    },
+    {
+      "name": "Card Action Primary",
+      "kind": "button",
+      "refersTo": "card-link-primary",
+      "description": "Uppercase link to the TRMNL install page; reveals a trailing arrow on hover.",
+      "html": "<a class=\"ds-card-link ds-card-link--primary\" href=\"#\">Install</a>",
+      "css": ".ds-card-link { font-family: var(--font-body, 'Instrument Sans', system-ui, sans-serif); font-size: var(--text-xs, 0.75rem); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; display: inline-flex; align-items: center; min-height: 44px; padding: var(--space-8, 0.5rem) var(--space-12, 0.75rem); border-radius: var(--radius-sm, 4px); text-decoration: none; transition: background 120ms, color 120ms; } .ds-card-link--primary { color: var(--accent, oklch(45% 0.12 250)); } .ds-card-link--primary::after { content: ' \\2192'; display: inline-block; opacity: 0; transform: translateX(-4px); transition: opacity 120ms, transform 120ms; } .ds-card-link--primary:hover { background: var(--accent-subtle, oklch(92% 0.03 250)); } .ds-card-link--primary:hover::after { opacity: 1; transform: translateX(0); } .ds-card-link:focus-visible { outline: 2px solid var(--accent, oklch(45% 0.12 250)); outline-offset: 2px; }"
+    },
+    {
+      "name": "Card Action Secondary",
+      "kind": "button",
+      "refersTo": "card-link-secondary",
+      "description": "Quieter uppercase link to source, tertiary ink that darkens on hover.",
+      "html": "<a class=\"ds-card-link ds-card-link--secondary\" href=\"#\">Source</a>",
+      "css": ".ds-card-link { font-family: var(--font-body, 'Instrument Sans', system-ui, sans-serif); font-size: var(--text-xs, 0.75rem); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; display: inline-flex; align-items: center; min-height: 44px; padding: var(--space-8, 0.5rem) var(--space-12, 0.75rem); border-radius: var(--radius-sm, 4px); text-decoration: none; transition: background 120ms, color 120ms; } .ds-card-link--secondary { color: var(--text-tertiary, oklch(55% 0.008 70)); } .ds-card-link--secondary:hover { color: var(--text-primary, oklch(18% 0.01 70)); background: var(--accent-subtle, oklch(92% 0.03 250)); } .ds-card-link:focus-visible { outline: 2px solid var(--accent, oklch(45% 0.12 250)); outline-offset: 2px; }"
+    },
+    {
+      "name": "Theme Toggle",
+      "kind": "button",
+      "refersTo": "theme-toggle",
+      "description": "Fixed 44px circle that swaps sun and moon glyphs and spins on click.",
+      "html": "<button class=\"ds-theme-toggle\" type=\"button\" aria-label=\"Switch to dark mode\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"5\"></circle><line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"3\"></line><line x1=\"12\" y1=\"21\" x2=\"12\" y2=\"23\"></line><line x1=\"1\" y1=\"12\" x2=\"3\" y2=\"12\"></line><line x1=\"21\" y1=\"12\" x2=\"23\" y2=\"12\"></line></svg></button>",
+      "css": ".ds-theme-toggle { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--border-subtle, oklch(88% 0.005 70)); border-radius: 50%; background: var(--bg-card, oklch(100% 0 0)); color: var(--text-secondary, oklch(38% 0.01 70)); cursor: pointer; transition: background 200ms cubic-bezier(0.25, 1, 0.5, 1), border-color 200ms, color 200ms, transform 200ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-theme-toggle:hover { background: var(--bg-card-hover, oklch(98% 0.005 70)); border-color: var(--border-emphasis, oklch(78% 0.008 70)); color: var(--text-primary, oklch(18% 0.01 70)); transform: scale(1.05); } .ds-theme-toggle:active { transform: scale(0.98); } .ds-theme-toggle:focus-visible { outline: 2px solid var(--accent, oklch(45% 0.12 250)); outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-theme-toggle:hover { transform: none; } }"
+    },
+    {
+      "name": "Plugin Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Signature component: 16:9 screenshot plate, icon and name, clamped description, tags, pinned metadata, action row.",
+      "html": "<article class=\"ds-plugin-card\"><div class=\"ds-plugin-card__shot\"><img class=\"ds-shot-img\" alt=\"E-ink screenshot\" src=\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23e9e6df'/%3E%3C/svg%3E\"></div><div class=\"ds-plugin-card__body\"><div class=\"ds-plugin-card__header\"><div class=\"ds-plugin-card__icon\"></div><h3 class=\"ds-plugin-card__name\">Islamic Prayer Times</h3></div><p class=\"ds-plugin-card__desc\">Daily prayer times on your e-ink display, with the next prayer highlighted and a quiet countdown.</p><div class=\"ds-tag-row\"><button class=\"ds-tag\" type=\"button\">life</button><button class=\"ds-tag\" type=\"button\">personal</button></div><div class=\"ds-plugin-card__meta\"><span class=\"ds-plugin-card__stat\">33 installs</span><span class=\"ds-plugin-card__stat\">1 fork</span><span class=\"ds-plugin-card__date\">Feb 2026</span></div></div><div class=\"ds-plugin-card__actions\"><a class=\"ds-card-link ds-card-link--primary\" href=\"#\">Install</a><a class=\"ds-card-link ds-card-link--secondary\" href=\"#\">Source</a></div></article>",
+      "css": ".ds-plugin-card { display: flex; flex-direction: column; background: var(--bg-card, oklch(100% 0 0)); border: 1px solid var(--border-subtle, oklch(88% 0.005 70)); border-radius: var(--radius-lg, 12px); overflow: hidden; box-shadow: 0 1px 3px oklch(0% 0 0 / 0.04), 0 1px 2px oklch(0% 0 0 / 0.06); transition: transform 200ms cubic-bezier(0.25, 1, 0.5, 1), box-shadow 200ms, border-color 200ms; } .ds-plugin-card:hover { transform: translateY(-3px); border-color: var(--border-emphasis, oklch(78% 0.008 70)); box-shadow: 0 4px 12px oklch(0% 0 0 / 0.08), 0 2px 4px oklch(0% 0 0 / 0.04); } .ds-plugin-card__shot { aspect-ratio: 16 / 9; background: var(--screenshot-bg, oklch(92% 0.005 70)); border-bottom: 1px solid var(--border-subtle, oklch(88% 0.005 70)); overflow: hidden; } .ds-shot-img { width: 100%; height: 100%; object-fit: cover; display: block; } .ds-plugin-card__body { display: flex; flex-direction: column; gap: var(--space-8, 0.5rem); padding: var(--space-16, 1rem) var(--space-16, 1rem) var(--space-12, 0.75rem); flex: 1; } .ds-plugin-card__header { display: flex; align-items: center; gap: var(--space-8, 0.5rem); } .ds-plugin-card__icon { width: 28px; height: 28px; flex-shrink: 0; border-radius: var(--radius-sm, 4px); background: linear-gradient(135deg, oklch(60% 0.14 250), oklch(70% 0.16 30)); } .ds-plugin-card__name { margin: 0; font-family: var(--font-body, 'Instrument Sans', system-ui, sans-serif); font-size: var(--text-base, 1rem); font-weight: 600; line-height: 1.3; color: var(--text-primary, oklch(18% 0.01 70)); } .ds-plugin-card__desc { margin: 0; font-size: var(--text-sm, 0.875rem); line-height: 1.5; color: var(--text-secondary, oklch(38% 0.01 70)); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } .ds-plugin-card__meta { display: flex; align-items: center; gap: var(--space-16, 1rem); margin-top: auto; padding-top: var(--space-8, 0.5rem); border-top: 1px solid var(--border-subtle, oklch(88% 0.005 70)); font-size: var(--text-xs, 0.75rem); color: var(--text-tertiary, oklch(55% 0.008 70)); } .ds-plugin-card__date { margin-left: auto; } .ds-plugin-card__actions { display: flex; gap: var(--space-8, 0.5rem); padding: var(--space-8, 0.5rem) var(--space-16, 1rem) var(--space-16, 1rem); } @media (prefers-reduced-motion: reduce) { .ds-plugin-card, .ds-plugin-card:hover { transform: none; } }"
+    },
+    {
+      "name": "Hero Stat",
+      "kind": "custom",
+      "refersTo": "stat-number",
+      "description": "Serif numeral paired with a sans label on the baseline; the only serif besides the h1.",
+      "html": "<div class=\"ds-hero-stats\"><div class=\"ds-stat\"><span class=\"ds-stat__number\">9</span><span class=\"ds-stat__label\">plugins</span></div><div class=\"ds-stat\"><span class=\"ds-stat__number\">444</span><span class=\"ds-stat__label\">installs</span></div></div>",
+      "css": ".ds-hero-stats { display: flex; flex-wrap: wrap; gap: var(--space-24, 1.5rem); } .ds-stat { display: flex; align-items: baseline; gap: var(--space-8, 0.5rem); } .ds-stat__number { font-family: var(--font-display, 'DM Serif Display', Georgia, serif); font-size: var(--text-xl, 2rem); font-weight: 400; line-height: 1.15; color: var(--text-primary, oklch(18% 0.01 70)); } .ds-stat__label { font-family: var(--font-body, 'Instrument Sans', system-ui, sans-serif); font-size: var(--text-sm, 0.875rem); font-weight: 500; color: var(--text-tertiary, oklch(55% 0.008 70)); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Print Room",
+    "overview": "This is printed matter, not software chrome. The site behaves like a well-run print room: one sheet of warm paper, black ink set with care, and exactly one spot colour reserved for the things you can act on. The plugins are the plates; the interface is the label pasted beneath each one. Nothing here imitates ink with texture or tries to look handmade — the restraint *is* the gesture.\n\nThe voice is precise, quiet, unhurried. Type does the work: a serif speaks once, at the top and in the numbers, then steps back for a plain sans-serif that carries every label, description, and count. Colour is nearly absent by design, because the subject — e-ink screenshots and plugin icons — supplies all the colour the page needs. When a visitor's eye does catch a hue, it should belong to a plugin's artwork or to the single press accent.\n\nThe medium being honoured is e-ink itself: high contrast, generous whitespace, sharp edges, no gradients-as-decoration, no glow. Depth comes from hairlines and tonal steps rather than blur, so the page stays legible in both themes and survives being printed, screenshotted, or viewed in harsh light.",
+    "keyCharacteristics": [
+      "Warm paper light theme, cool-tinted dark theme, both built on OKLCH tokens",
+      "Two typefaces only: DM Serif Display for display and numerals, Instrument Sans for everything else",
+      "One chromatic accent (Press Ink) plus TRMNL's coral reserved strictly for brand attribution",
+      "Hairline borders at 1px, shadows at whisper strength",
+      "44px minimum interactive height, every focus ring a 2px Press Ink outline with 2px offset",
+      "Purposeful motion only: staggered hero entrance, card rise, screenshot scale, 3px hover lift"
+    ],
+    "rules": [
+      {
+        "name": "The One Press Rule",
+        "body": "Exactly two colours in this system may carry chroma: Press Ink and TRMNL Coral. Everything else is a neutral. A design that adds a third hue — a success green, an error red, a gradient wash — has left the system.",
+        "section": "colors"
+      },
+      {
+        "name": "The Attribution Rule",
+        "body": "TRMNL Coral appears only where the platform itself is named. Never use it for a button, a badge, an active state, or emphasis, even though it is the most saturated value on the page.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Speaks Once Rule",
+        "body": "DM Serif Display appears in the hero title and in stat numerals, nowhere else — not in card names, not in section headings, not in buttons. If a second place needs emphasis, use weight 600 in Instrument Sans instead.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single Shelf Rule",
+        "body": "One column, one maximum width, one reading order. A design that introduces a sidebar, a second nav level, or a multi-page hierarchy is a different product, not a layout refinement.",
+        "section": "layout"
+      },
+      {
+        "name": "The Whisper Rule",
+        "body": "No shadow exceeds 8% alpha in light mode, and no element rises more than 3px on hover. If depth needs to be louder to be noticed, the border and the tonal step are wrong.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pill-or-Plate Rule",
+        "body": "Interactive chips are pills (100px). Containers are plates (12px). Small inline affordances are 4px. There is no fourth radius; a 6px, 8px, or 10px corner means someone invented a tier.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** declare colour as OKLCH tokens in both theme blocks and reference them as `var(--token)`. Hex is permitted only for `--trmnl-brand: #F8654B`.",
+      "**Do** keep every interactive target at a 44px minimum height, and 32px only for chips inside a card.",
+      "**Do** draw focus as `outline: 2px solid var(--accent)` with `outline-offset: 2px` on every focusable element.",
+      "**Do** gate hover lift and scale behind `@media (hover: hover)`, and silence entrance, shimmer, spin, and scale under `prefers-reduced-motion: reduce`.",
+      "**Do** separate surfaces with a 1px rule token first, and reach for a shadow only when a card needs to detach from the ground.",
+      "**Do** keep the 16:9 screenshot plate and `object-fit: cover` so uneven plugin art cannot break the grid."
+    ],
+    "donts": [
+      "**Don't** introduce a third chromatic hue, a gradient as decoration, or a coloured glow. The One Press Rule governs.",
+      "**Don't** use TRMNL Coral for buttons, badges, active states, or emphasis — it is attribution only.",
+      "**Don't** set DM Serif Display outside the hero title and stat numerals, and never below 500 weight in Instrument Sans for emphasis.",
+      "**Don't** invent a radius outside 4px, 12px, and 100px. A 6px, 8px, or 10px corner has left the system. (An 8px `--radius-md` exists in the token block but no component uses it; prefer the three tiers above.)",
+      "**Don't** exceed 8% shadow alpha in light mode or lift more than 3px on hover.",
+      "**Don't** introduce a build step, framework, or package manager to reach a design goal; this system ships as plain CSS with no pipeline.",
+      "**Don't** centre the hero or the card content. Left alignment and a bottom-pinned metadata row are what make the grid scan as a printed catalogue."
+    ]
+  }
+}
